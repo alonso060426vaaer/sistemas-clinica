@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sistemas para una clínica · Kelvin Alonso Campaña Salón</title>
+  <meta name="description" content="Sistemas web que desarrollé para una clínica oftalmológica y de estética: historia clínica, pedidos de almacén, bot de WhatsApp, caja con facturación electrónica e integraciones con Odoo y NubeFacT.">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <h1 class="cabecera__nombre">Kelvin Alonso Campaña Salón</h1>
+    <p class="cabecera__rol">Desarrollo de Software · Área de TI de una clínica en Arequipa, Perú</p>
+    <p class="cabecera__intro">
+      Estos son los sistemas que construí en 2026 para el día a día de una clínica oftalmológica y de estética:
+      recepción, historia clínica, caja, almacén y seguimiento de pacientes. Casi todos hablan con el ERP de la
+      clínica (Odoo) y con servicios externos como NubeFacT o WhatsApp. El código de la clínica es privado;
+      aquí cuento qué hace cada uno y cómo se conecta.
+    </p>
+    <ul class="cifras">
+      <li><strong>9</strong><span>sistemas en uso o en pruebas</span></li>
+      <li><strong>7</strong><span>servicios externos conectados</span></li>
+      <li><strong>4</strong><span>tipos de pantalla: teléfono, tablet, PC y tele</span></li>
+    </ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Secciones">
+  <div class="contenedor">
+    <ul>
+      <li><a href="#integraciones">Integraciones</a></li>
+      <li><a href="#mensajeria">Pedidos de almacén</a></li>
+      <li><a href="#recordatorios">Bot de WhatsApp</a></li>
+      <li><a href="#historia">Historia clínica</a></li>
+      <li><a href="#recepta">Recepción y caja</a></li>
+      <li><a href="#otros">Otros sistemas</a></li>
+      <li><a href="#codigo">Código público</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===================== Integraciones ===================== -->
+  <section class="seccion" id="integraciones">
+    <div class="contenedor">
+      <h2 class="seccion__titulo">Con qué se conectan</h2>
+      <p class="seccion__bajada">
+        Odoo sigue siendo la fuente de verdad: los pacientes, las ventas y los productos salen de ahí, y cada
+        sistema guarda solo lo suyo (un pedido, un aviso, una firma). Lo que debe quedar en el ERP, como una
+        boleta o un paciente nuevo, se crea directamente en Odoo.
+      </p>
+
+      <div class="servicios">
+        <article class="servicio">
+          <h3>Odoo 15 con módulo hospitalario</h3>
+          <p class="servicio__que">ERP de la clínica · API JSON-RPC</p>
+          <ul>
+            <li>Historia clínica: busca y crea pacientes (contacto + ficha hospitalaria), lee citas y emite boletas.</li>
+            <li>Bot de WhatsApp: lee ventas, caja y anulaciones de dos empresas.</li>
+            <li>Pedidos de almacén: catálogo de productos y buscador de pacientes.</li>
+            <li>Juegos del evento: valida que la boleta exista y sea de hoy.</li>
+            <li>Indexador de historias: comprueba el DNI leído en el papel.</li>
+          </ul>
+        </article>
+
+        <article class="servicio">
+          <h3>NubeFacT</h3>
+          <p class="servicio__que">Facturación electrónica · SUNAT</p>
+          <ul>
+            <li>Boletas y facturas en soles o dólares.</li>
+            <li>Consulta de estado, comunicación de baja y nota de crédito.</li>
+            <li>Correlativo sincronizado y protección contra emitir dos veces el mismo cobro.</li>
+          </ul>
+        </article>
+
+        <article class="servicio">
+          <h3>WhatsApp</h3>
+          <p class="servicio__que">Cloud API de Meta y enlaces wa.me</p>
+          <ul>
+            <li>Recordatorios con botones de respuesta y webhook con firma verificada.</li>
+            <li>Confirmación de citas y envío de indicaciones antes y después de una cirugía.</li>
+          </ul>
+        </article>
+
+        <article class="servicio">
+          <h3>Google Sheets y Apps Script</h3>
+          <p class="servicio__que">Hojas que el personal ya usaba</p>
+          <ul>
+            <li>Stock del kardex de almacén para los pedidos.</li>
+            <li>Registro de productividad de las cosmiatras.</li>
+          </ul>
+        </article>
+
+        <article class="servicio">
+          <h3>Gemini</h3>
+          <p class="servicio__que">Lectura de documentos escaneados</p>
+          <ul>
+            <li>Lee nombre y DNI en el recorte de cada historia en papel.</li>
+          </ul>
+        </article>
+
+        <article class="servicio">
+          <h3>Medilink, Vercel y otros</h3>
+          <p class="servicio__que">Servicios de apoyo</p>
+          <ul>
+            <li>Medilink: pacientes de la agenda de una sede (solo lectura).</li>
+            <li>Vercel Functions y Blob: validación de boletas de un solo uso.</li>
+            <li>Tipo de cambio oficial y consulta de RUC.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Sistemas principales ===================== -->
+  <section class="seccion">
+    <div class="contenedor">
+      <h2 class="seccion__titulo">Sistemas principales</h2>
+      <p class="seccion__bajada">
+        Cada uno es un sistema aparte, con su propia base de datos y sus cuentas, para que un cambio en uno no
+        tumbe a los demás.
+      </p>
+
+      <!-- Mensajería + pantalla de almacén -->
+      <article class="sistema" id="mensajeria">
+        <div class="sistema__cabeza">
+          <h3 class="sistema__nombre">Mensajería y pedidos de almacén</h3>
+          <span class="estado estado--uso">En uso</span>
+        </div>
+        <p class="sistema__para">
+          App web para el teléfono, instalable como WhatsApp. El personal pide insumos al almacén escribiendo o
+          hablando en un chat, y el almacén los ve al instante en una tele.
+        </p>
+        <div class="sistema__columnas">
+          <div>
+            <h4>Qué hace</h4>
+            <ul>
+              <li>Chat entre personas y áreas (logística, TI) con fotos, notas de voz, mensajes fijados, reenviar y responder citando.</li>
+              <li>El pedido se escribe como se habla: «quiero 2 gasas para la cabina 3». Autocompleta productos del catálogo, detecta cantidades y también acepta dictado por voz.</li>
+              <li>Pregunta para qué paciente es y lo busca en Odoo por apellidos o DNI.</li>
+              <li>Botón para repetir un pedido anterior.</li>
+              <li>Pantalla del almacén en una tele: pedidos agrupados por persona, color según el tiempo de espera y aviso hablado cada minuto mientras haya pendientes. Se abre sola al encender la PC y queda bloqueada a pantalla completa.</li>
+              <li>Logística marca «atendido»: el pedido sale de la tele y se descuenta del stock.</li>
+              <li>Notificaciones en el teléfono aunque la app esté cerrada.</li>
+              <li>Botón para reportar una nota de voz que se entendió mal; TI la escucha y la revisa.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Cómo está hecho</h4>
+            <ul>
+              <li>PHP 8 y MySQL en hosting compartido, sin frameworks.</li>
+              <li>App instalable (PWA): manifest, service worker y página sin conexión.</li>
+              <li>Web Push escrito en PHP sin librerías: cifrado RFC 8291 y firma VAPID con OpenSSL.</li>
+              <li>Actualización casi en tiempo real con consultas cortas cada 2,5 segundos.</li>
+              <li>Cada persona solo recibe los mensajes y archivos de sus chats.</li>
+            </ul>
+            <h4>Se conecta con</h4>
+            <ul class="etiquetas etiquetas--api">
+              <li>Odoo (productos y pacientes)</li>
+              <li>Google Sheets (kardex)</li>
+              <li>Web Speech API</li>
+              <li>Web Push</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bot de recordatorios -->
+      <article class="sistema" id="recordatorios">
+        <div class="sistema__cabeza">
+          <h3 class="sistema__nombre">Bot de recordatorios por WhatsApp</h3>
+          <span class="estado estado--pruebas">En pruebas</span>
+        </div>
+        <p class="sistema__para">
+          Avisa a cada paciente cuando le toca volver a su tratamiento (por ejemplo, el bótox a los 4 meses)
+          y recupera a quienes dejaron de venir.
+        </p>
+        <div class="sistema__columnas">
+          <div>
+            <h4>Qué hace</h4>
+            <ul>
+              <li>Lee de Odoo lo cobrado en pedidos, en la caja y en boletas directas, en las bases de dos empresas, y agrupa a cada paciente por su DNI.</li>
+              <li>26 tratamientos con su tiempo de retorno; cada médico ajusta o apaga los de su área.</li>
+              <li>Paquetes por sesiones: avisa la siguiente sesión cuando se marca la anterior.</li>
+              <li>Reactivación: escribe a quien no viene hace entre 6 meses y 2 años.</li>
+              <li>Cada mensaje explica por qué conviene volver; si no hay respuesta, manda un segundo aviso más corto a los 7 días y no insiste más.</li>
+              <li>Si la compra se anula en Odoo, cancela el aviso. Tiene un freno de seguridad si de pronto «desaparece» más del 20 % de las ventas.</li>
+              <li>Calcula cuánto costarán los mensajes del mes según las tarifas de Meta.</li>
+              <li>Modo prueba: todo va a un número de prueba y con tope diario.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Cómo está hecho</h4>
+            <ul>
+              <li>PHP 8 y MySQL, preparado para correr como tarea programada cada 10 minutos.</li>
+              <li>Mensajes interactivos con botones: «Sí, quiero cita», «Ahora no», «No me escriban».</li>
+              <li>Webhook que valida la firma <code>X-Hub-Signature-256</code> de Meta y registra cada respuesta.</li>
+              <li>Bitácora de cada envío y de cada error de la API.</li>
+              <li>También funciona en modo manual: arma la lista y abre WhatsApp Web con el texto listo.</li>
+            </ul>
+            <h4>Se conecta con</h4>
+            <ul class="etiquetas etiquetas--api">
+              <li>WhatsApp Cloud API</li>
+              <li>Odoo (dos bases)</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Historia clínica -->
+      <article class="sistema" id="historia">
+        <div class="sistema__cabeza">
+          <h3 class="sistema__nombre">Historia clínica electrónica</h3>
+          <span class="estado estado--uso">En la nube</span>
+        </div>
+        <p class="sistema__para">
+          La historia de cada paciente, desde que llega a recepción hasta que firma su consentimiento y paga,
+          con lo que piden las normas para una historia completa.
+        </p>
+        <div class="sistema__columnas">
+          <div>
+            <h4>Qué hace</h4>
+            <ul>
+              <li>Recepción por DNI: busca al paciente en Odoo y, si no existe, crea su contacto y su ficha hospitalaria enlazados.</li>
+              <li>Sala de espera que se llena con las citas de Odoo.</li>
+              <li>Consultas, antecedentes médicos con alertas por gravedad, registro de eventos adversos y trazabilidad de los productos aplicados.</li>
+              <li>Datos del médico (CMP, RNE, especialidad) y su firma, que se estampa en los documentos.</li>
+              <li>Consentimientos informados en tablet: preguntas de salud según el tratamiento, firma con el dedo y control para que un garabato no pase como firma, PDF al terminar.</li>
+              <li>Mapa del cuerpo para marcar las zonas tratadas.</li>
+              <li>Resultados de la balanza de composición corporal importados a la historia.</li>
+              <li>Cabina: cronómetro por procedimiento para las cosmiatras, guardado en la historia de la paciente.</li>
+              <li>Caja integrada: el cobro genera la boleta en Odoo, que la envía a SUNAT.</li>
+              <li>Cada área ve lo suyo: oftalmología no ve los datos de estética, tampoco en el PDF.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Cómo está hecho</h4>
+            <ul>
+              <li>PHP 8 y MySQL, publicado en el hosting de la clínica.</li>
+              <li>Cliente propio de la API de Odoo con manejo del módulo hospitalario (un paciente son dos registros).</li>
+              <li>Roles por área y por puesto: médico, recepción, cabina, logística.</li>
+              <li>Interfaz para tablet con letras y botones grandes, pensada para pacientes de 40 a 65 años.</li>
+            </ul>
+            <h4>Se conecta con</h4>
+            <ul class="etiquetas etiquetas--api">
+              <li>Odoo (pacientes, citas, ventas)</li>
+              <li>Facturación en Odoo → SUNAT</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Recepta -->
+      <article class="sistema" id="recepta">
+        <div class="sistema__cabeza">
+          <h3 class="sistema__nombre">Recepta · recepción y caja</h3>
+          <span class="estado estado--pruebas">Facturando en entorno de pruebas</span>
+        </div>
+        <p class="sistema__para">
+          Para una clínica estética pequeña: agenda, sala, caja con comprobantes electrónicos y avisos por
+          WhatsApp en un solo lugar, usable desde la PC, la tablet o el teléfono de la recepcionista.
+          Publiqué una versión con datos de ejemplo.
+        </p>
+        <div class="sistema__columnas">
+          <div>
+            <h4>Qué hace</h4>
+            <ul>
+              <li>Agenda por sede en intervalos de 15 minutos; el servidor impide que dos personas tomen la misma hora y propone la más cercana libre.</li>
+              <li>Estados de la cita (agendada, en sala, atendida, no vino, anulada) y aviso si ya tiene un pago.</li>
+              <li>Caja en soles y dólares, pagos en partes, adelantos, apertura y cierre con cuadre.</li>
+              <li>Boletas y facturas electrónicas, anulación o nota de crédito según el plazo, ticket de 80 mm.</li>
+              <li>Recordatorio de cita con enlace de confirmación firmado.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Cómo está hecho</h4>
+            <ul>
+              <li>PHP 8 y MySQL, sin frameworks.</li>
+              <li>Correlativo por serie recuperado con búsqueda binaria en NubeFacT.</li>
+              <li>Si se corta la conexión al emitir, verifica el comprobante en vez de emitir otro.</li>
+              <li>Claves con <code>password_hash</code>, bloqueo por intentos y token CSRF.</li>
+            </ul>
+            <h4>Se conecta con</h4>
+            <ul class="etiquetas etiquetas--api">
+              <li>NubeFacT</li>
+              <li>Medilink</li>
+              <li>WhatsApp (wa.me)</li>
+              <li>Tipo de cambio SUNAT</li>
+              <li>Consulta RUC</li>
+            </ul>
+          </div>
+        </div>
+        <a class="sistema__enlace" href="https://github.com/alonso060426vaaer/recepta">Ver el código en GitHub</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== Otros sistemas ===================== -->
+  <section class="seccion" id="otros">
+    <div class="contenedor">
+      <h2 class="seccion__titulo">Otros sistemas</h2>
+
+      <article class="sistema">
+        <div class="sistema__cabeza">
+          <h3 class="sistema__nombre">Cirugía segura · checklist de cataratas</h3>
+          <span class="estado estado--listo">Terminado</span>
+        </div>
+        <p class="sistema__para">
+          Pasa a tablet la lista de verificación impresa de cirugía de cataratas y vitrectomía.
+        </p>
+        <ul>
+          <li>Tablero del día con el avance de cada paciente por etapa.</li>
+          <li>Programación de la cirugía: ojo operado, procedimiento, anestesia y horas de ayuno, lente intraocular y alergias.</li>
+          <li>Checklist por etapas con OK o «no aplica», quién lo marcó y a qué hora.</li>
+          <li>Pausa quirúrgica a pantalla completa con cinco confirmaciones.</li>
+          <li>Guía para el paciente en un enlace propio e indicaciones por WhatsApp antes y después.</li>
+          <li>Hoja para imprimir igual al formato en papel; las tablets se actualizan solas.</li>
+        </ul>
+        <ul class="etiquetas">
+          <li>PHP 8</li><li>MySQL</li><li>Odoo</li><li>WhatsApp</li>
+        </ul>
+      </article>
+
+      <article class="sistema">
+        <div class="sistema__cabeza">
+          <h3 class="sistema__nombre">Indexador de historias escaneadas</h3>
+          <span class="estado estado--uso">En uso</span>
+        </div>
+        <p class="sistema__para">
+          Bot que ordena las historias clínicas en papel que se van escaneando.
+        </p>
+        <ul>
+          <li>Pasa OCR a cada hoja y recorta la zona del nombre y el DNI.</li>
+          <li>Gemini lee el recorte; el DNI se comprueba en Odoo y, si las cifras no coinciden, manda Odoo.</li>
+          <li>Guarda la historia indexada en el visor de documentos y omite las que no tienen DNI o mezclan pacientes.</li>
+        </ul>
+        <ul class="etiquetas">
+          <li>Python</li><li>OCR</li><li>Gemini</li><li>Odoo</li>
+        </ul>
+      </article>
+
+      <article class="sistema">
+        <div class="sistema__cabeza">
+          <h3 class="sistema__nombre">Productividad de cosmiatras</h3>
+          <span class="estado estado--uso">En uso</span>
+        </div>
+        <p class="sistema__para">
+          Cronómetro en el teléfono para medir cuánto dura cada procedimiento y quién lo hizo.
+        </p>
+        <ul>
+          <li>Cada cosmiatra elige quién es y el procedimiento, y corre su cronómetro.</li>
+          <li>Funciona sin señal y envía lo terminado a una hoja de Google con resumen por persona.</li>
+        </ul>
+        <ul class="etiquetas">
+          <li>HTML, CSS y JavaScript</li><li>Google Apps Script</li><li>Vercel</li>
+        </ul>
+        <a class="sistema__enlace" href="https://github.com/alonso060426vaaer/COSMIATRAS">Ver el código en GitHub</a>
+      </article>
+
+      <article class="sistema">
+        <div class="sistema__cabeza">
+          <h3 class="sistema__nombre">Juegos con boleta validada</h3>
+        </div>
+        <p class="sistema__para">
+          Juegos para un evento de la clínica: se entra con la boleta de compra del día.
+        </p>
+        <ul>
+          <li>Una función en Vercel busca la boleta en Odoo y comprueba que esté emitida y sea reciente.</li>
+          <li>Cada boleta da una sola oportunidad: queda marcada en Vercel Blob sin posibilidad de sobrescribir.</li>
+        </ul>
+        <ul class="etiquetas">
+          <li>JavaScript</li><li>Vercel Functions</li><li>Vercel Blob</li><li>Odoo</li>
+        </ul>
+        <a class="sistema__enlace" href="https://github.com/alonso060426vaaer/juegos">Ver el código en GitHub</a>
+      </article>
+
+      <article class="sistema">
+        <div class="sistema__cabeza">
+          <h3 class="sistema__nombre">Mapa 3D del archivo de historias</h3>
+        </div>
+        <p class="sistema__para">
+          Muestra en 3D el cuarto de archivo para encontrar en qué estante, cuerpo y nivel está guardada cada
+          letra de historias en papel.
+        </p>
+        <ul class="etiquetas">
+          <li>Python · Flask</li><li>PHP</li><li>CSS 3D sin librerías</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== Código público ===================== -->
+  <section class="seccion" id="codigo">
+    <div class="contenedor">
+      <h2 class="seccion__titulo">Proyectos con código público</h2>
+      <p class="seccion__bajada">Proyectos propios y de formación, con su código y cómo levantarlos.</p>
+      <div class="proyectos">
+        <a class="proyecto" href="https://github.com/alonso060426vaaer/recepta">
+          <strong>recepta</strong>
+          <span>Recepción, caja y facturación electrónica con NubeFacT. PHP + MySQL.</span>
+        </a>
+        <a class="proyecto" href="https://github.com/alonso060426vaaer/routepulse">
+          <strong>routepulse</strong>
+          <span>App de reparto que funciona sin señal. Flutter + API Laravel 12 con JWT.</span>
+        </a>
+        <a class="proyecto" href="https://github.com/alonso060426vaaer/asistencia-docente-qr">
+          <strong>asistencia-docente-qr</strong>
+          <span>Asistencia con QR firmado y PIN, mi proyecto de tesis. PHP + PostgreSQL en Vercel.</span>
+        </a>
+        <a class="proyecto" href="https://github.com/alonso060426vaaer/tienda-jugando">
+          <strong>tienda-jugando</strong>
+          <span>Catálogo y ventas de ropa por talla y color. FastAPI + SQLAlchemy.</span>
+        </a>
+        <a class="proyecto" href="https://github.com/alonso060426vaaer/smartclinic">
+          <strong>smartclinic</strong>
+          <span>Panel clínico en React 19 con API PHP de pacientes.</span>
+        </a>
+        <a class="proyecto" href="https://github.com/alonso060426vaaer">
+          <strong>Todos los repositorios</strong>
+          <span>Perfil de GitHub.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p>Kelvin Alonso Campaña Salón · Desarrollo de Software (SENATI) · Arequipa, Perú</p>
+    <p>Esta página no contiene código, datos de pacientes ni direcciones de los sistemas internos.</p>
+    <p><a href="https://github.com/alonso060426vaaer">github.com/alonso060426vaaer</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
