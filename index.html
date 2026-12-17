@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="estilos.css?v=4">
+  <link rel="stylesheet" href="estilos.css?v=5">
   <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -78,10 +78,11 @@
         <div class="foto">
           <span class="foto__orbita" aria-hidden="true"></span>
           <div class="foto__dentro">
-            <img src="img/kelvin.webp" srcset="img/kelvin-320.webp 320w, img/kelvin.webp 640w" sizes="(min-width: 960px) 320px, 160px"
+            <img src="img/kelvin-natural.webp" srcset="img/kelvin-natural-320.webp 320w, img/kelvin-natural.webp 640w" sizes="(min-width: 960px) 320px, 220px"
                  alt="Foto de Kelvin Alonso Campaña Salón" width="640" height="640">
           </div>
         </div>
+        <div class="portada__insignias">
         <div class="flotante flotante--a" aria-hidden="true">
           <span class="flotante__icono"><svg class="icono"><use xlink:href="#i-codigo"></use></svg></span>
           <span><strong>PHP · JavaScript · Python</strong><small>Backend y frontend</small></span>
@@ -89,6 +90,7 @@
         <div class="flotante flotante--b" aria-hidden="true">
           <span class="flotante__icono"><svg class="icono"><use xlink:href="#i-red"></use></svg></span>
           <span><strong>Odoo · NubeFacT · WhatsApp</strong><small>Integraciones en producción</small></span>
+        </div>
         </div>
         <div class="codigo" aria-hidden="true">
           <div class="codigo__barra"><i></i><i></i><i></i><span>kelvin.js</span></div>
@@ -111,8 +113,8 @@
       </p>
       <ul class="portada__chips">
         <li><svg class="icono" aria-hidden="true"><use xlink:href="#i-medalla"></use></svg>Egresado de SENATI</li>
-        <li><svg class="icono" aria-hidden="true"><use xlink:href="#i-birrete"></use></svg>Ingeniería de Sistemas · UPC (desde 2027)</li>
         <li><svg class="icono" aria-hidden="true"><use xlink:href="#i-lugar"></use></svg>Perú</li>
+        <li><svg class="icono" aria-hidden="true"><use xlink:href="#i-birrete"></use></svg>Ingeniería de Sistemas · UPC (desde 2027)</li>
       </ul>
       <div class="portada__acciones">
         <a class="boton boton--lleno" href="#proyectos">Ver proyectos</a>
@@ -751,6 +753,13 @@
 
       </div>
 
+      <div class="ver-mas" id="ver-mas-caja">
+        <button type="button" class="boton boton--marino" id="ver-mas">
+          <span id="ver-mas-texto">Ver todos los proyectos</span>
+          <svg class="icono" aria-hidden="true"><use xlink:href="#i-abajo"></use></svg>
+        </button>
+      </div>
+
       <p class="proyectos__aviso">
         Los sistemas de la clínica manejan datos de pacientes y no tienen acceso público. Las capturas son de una
         copia con datos ficticios, y con gusto los muestro funcionando en una videollamada.
@@ -881,6 +890,6 @@
   </div>
 </div>
 
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>

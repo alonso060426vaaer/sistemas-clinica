@@ -57,6 +57,27 @@
   /* ---------- Filtros de proyectos ---------- */
   var tarjetas = todos('.proyecto');
   var filtros = todos('.filtro');
+  var grilla = doc.querySelector('.proyectos');
+  var verMas = doc.getElementById('ver-mas');
+  var verMasTexto = doc.getElementById('ver-mas-texto');
+  var LIMITE_TELEFONO = 6;   /* en el teléfono se ven 6 y el resto con «Ver los 15» (el CSS lo aplica solo < 640 px) */
+  var expandido = false;
+  var filtroActual = 'todos';
+
+  function recortar() {
+    var recorta = !expandido && filtroActual === 'todos' && tarjetas.length > LIMITE_TELEFONO;
+    tarjetas.forEach(function (t, i) { t.classList.toggle('extra', recorta && i >= LIMITE_TELEFONO); });
+    if (grilla) grilla.classList.toggle('recortado', recorta);
+  }
+  if (verMasTexto) verMasTexto.textContent = 'Ver los ' + tarjetas.length + ' proyectos';
+  if (verMas) {
+    verMas.addEventListener('click', function () {
+      expandido = true;
+      recortar();
+      tarjetas.forEach(function (t) { t.classList.add('visto'); });
+    });
+  }
+  recortar();
 
   filtros.forEach(function (boton) {
     var tipo = boton.getAttribute('data-filtro');
@@ -67,6 +88,8 @@
     if (marca) marca.textContent = cuenta;
 
     boton.addEventListener('click', function () {
+      filtroActual = tipo;
+      recortar();
       filtros.forEach(function (f) {
         f.classList.toggle('activo', f === boton);
         f.setAttribute('aria-pressed', f === boton ? 'true' : 'false');
