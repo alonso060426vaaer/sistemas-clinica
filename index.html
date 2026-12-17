@@ -3,453 +3,848 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sistemas para una clínica · Kelvin Alonso Campaña Salón</title>
-  <meta name="description" content="Sistemas web que desarrollé para una clínica oftalmológica y de estética: historia clínica, pedidos de almacén, bot de WhatsApp, caja con facturación electrónica e integraciones con Odoo y NubeFacT.">
-  <meta name="theme-color" content="#0F172A">
-  <link rel="stylesheet" href="estilos.css">
+  <title>Kelvin Alonso Campaña Salón · Desarrollador de Software y Soporte TI</title>
+  <meta name="description" content="Portafolio de Kelvin Alonso Campaña Salón: sistemas web en producción para una clínica (historia clínica, caja con facturación electrónica, pedidos de almacén, bots de WhatsApp) integrados con Odoo, y proyectos personales en PHP, JavaScript, Python, React y Flutter.">
+  <meta name="theme-color" content="#0B1120">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kelvin Alonso Campaña Salón · Desarrollador de Software">
+  <meta property="og:description" content="Sistemas web en producción, integraciones con Odoo, NubeFacT y WhatsApp, y proyectos personales.">
+  <meta property="og:url" content="https://alonso060426vaaer.github.io/sistemas-clinica/">
+  <meta property="og:image" content="https://alonso060426vaaer.github.io/sistemas-clinica/img/ilvana.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EKC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="estilos.css?v=4">
+  <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
 
-<header class="cabecera">
-  <div class="contenedor">
-    <h1 class="cabecera__nombre">Kelvin Alonso Campaña Salón</h1>
-    <p class="cabecera__rol">Desarrollo de Software · Área de TI de una clínica en Arequipa, Perú</p>
-    <p class="cabecera__intro">
-      Estos son los sistemas que construí en 2026 para el día a día de una clínica oftalmológica y de estética:
-      recepción, historia clínica, caja, almacén y seguimiento de pacientes. Casi todos hablan con el ERP de la
-      clínica (Odoo) y con servicios externos como NubeFacT o WhatsApp. El código de la clínica es privado;
-      aquí cuento qué hace cada uno y cómo se conecta.
-    </p>
-    <ul class="cifras">
-      <li><strong>9</strong><span>sistemas en uso o en pruebas</span></li>
-      <li><strong>7</strong><span>servicios externos conectados</span></li>
-      <li><strong>4</strong><span>tipos de pantalla: teléfono, tablet, PC y tele</span></li>
+<!-- Íconos de línea (estilo Feather, licencia MIT) -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none">
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-arriba" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-externo" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="i-codigo" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+  <symbol id="i-red" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
+  <symbol id="i-llave" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="13" y2="12"/></symbol>
+  <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><polyline points="12 8 12 12 14.5 13.5"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><polyline points="9 14 11 16 15 12"/></symbol>
+  <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></symbol>
+  <symbol id="i-juego" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><line x1="7" y1="10.5" x2="7" y2="14.5"/><line x1="5" y1="12.5" x2="9" y2="12.5"/><circle cx="15.5" cy="11.5" r=".8"/><circle cx="18" cy="14" r=".8"/></symbol>
+  <symbol id="i-cubo" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-recibo" viewBox="0 0 24 24"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="13" y2="15"/></symbol>
+  <symbol id="i-camion" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></symbol>
+  <symbol id="i-bolsa" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-maletin" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-birrete" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><line x1="22" y1="10" x2="22" y2="16"/></symbol>
+  <symbol id="i-lugar" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-medalla" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+</svg>
+
+<!-- ===================== Barra ===================== -->
+<header class="nav" id="nav">
+  <div class="contenedor nav__fila">
+    <a class="nav__marca" href="#inicio"><span class="mono">KC</span>Kelvin Campaña</a>
+    <button class="nav__boton" id="nav-boton" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+      <svg class="icono" aria-hidden="true"><use xlink:href="#i-menu"></use></svg>
+    </button>
+    <ul class="nav__menu" id="nav-menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#trayectoria">Experiencia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
   </div>
 </header>
 
-<nav class="indice" aria-label="Secciones">
-  <div class="contenedor">
-    <ul>
-      <li><a href="#en-linea">Verlos en línea</a></li>
-      <li><a href="#integraciones">Integraciones</a></li>
-      <li><a href="#mensajeria">Pedidos de almacén</a></li>
-      <li><a href="#recordatorios">Bot de WhatsApp</a></li>
-      <li><a href="#historia">Historia clínica</a></li>
-      <li><a href="#recepta">Recepción y caja</a></li>
-      <li><a href="#otros">Otros sistemas</a></li>
-      <li><a href="#codigo">Código público</a></li>
-    </ul>
-  </div>
-</nav>
-
 <main>
 
-  <!-- ===================== En línea ===================== -->
-  <section class="seccion" id="en-linea">
-    <div class="contenedor">
-      <h2 class="seccion__titulo">Verlos en línea</h2>
-      <p class="seccion__bajada">
-        Los sistemas reales de la clínica manejan datos de pacientes y no tienen acceso público; con gusto los
-        muestro en una videollamada. Estos sí se pueden abrir ahora mismo:
+  <!-- ===================== Portada ===================== -->
+  <section class="portada" id="inicio">
+    <div class="contenedor portada__grilla">
+      <div class="portada__visual">
+        <div class="foto">
+          <span class="foto__orbita" aria-hidden="true"></span>
+          <div class="foto__dentro">
+            <img src="img/kelvin.webp" srcset="img/kelvin-320.webp 320w, img/kelvin.webp 640w" sizes="(min-width: 960px) 320px, 160px"
+                 alt="Foto de Kelvin Alonso Campaña Salón" width="640" height="640">
+          </div>
+        </div>
+        <div class="flotante flotante--a" aria-hidden="true">
+          <span class="flotante__icono"><svg class="icono"><use xlink:href="#i-codigo"></use></svg></span>
+          <span><strong>PHP · JavaScript · Python</strong><small>Backend y frontend</small></span>
+        </div>
+        <div class="flotante flotante--b" aria-hidden="true">
+          <span class="flotante__icono"><svg class="icono"><use xlink:href="#i-red"></use></svg></span>
+          <span><strong>Odoo · NubeFacT · WhatsApp</strong><small>Integraciones en producción</small></span>
+        </div>
+        <div class="codigo" aria-hidden="true">
+          <div class="codigo__barra"><i></i><i></i><i></i><span>kelvin.js</span></div>
+<pre><span class="c-p">const</span> kelvin = {
+  rol: <span class="c-s">'Desarrollador'</span>,
+  stack: [<span class="c-s">'PHP'</span>, <span class="c-s">'JS'</span>, <span class="c-s">'Odoo'</span>],
+  estudia: <span class="c-s">'Ing. Sistemas · UPC'</span>,
+  disponible: <span class="c-n">true</span>
+};</pre>
+        </div>
+      </div>
+
+      <div class="portada__texto-bloque">
+      <p class="portada__saludo">Hola, mi nombre es</p>
+      <h1>Kelvin Alonso Campaña Salón</h1>
+      <p class="portada__rol">Desarrollador de Software <span>y&nbsp;Soporte&nbsp;TI</span></p>
+      <p class="portada__texto">
+        Desarrollo sistemas web que se usan todos los días: historia clínica, caja con facturación electrónica,
+        pedidos de almacén y bots de WhatsApp, conectados con Odoo y con los servicios que la empresa ya tiene.
       </p>
-      <div class="proyectos">
-        <a class="proyecto" href="https://ilvana-portafolio-f43m.vercel.app">
-          <strong>Sistema clínico ILVANA</strong>
-          <span>Recorrido en video y capturas en PC, tablet y teléfono: recepción, consulta, consentimientos con firma, caja y almacén. Marca y datos ficticios.</span>
+      <ul class="portada__chips">
+        <li><svg class="icono" aria-hidden="true"><use xlink:href="#i-medalla"></use></svg>Egresado de SENATI</li>
+        <li><svg class="icono" aria-hidden="true"><use xlink:href="#i-birrete"></use></svg>Ingeniería de Sistemas · UPC (desde 2027)</li>
+        <li><svg class="icono" aria-hidden="true"><use xlink:href="#i-lugar"></use></svg>Perú</li>
+      </ul>
+      <div class="portada__acciones">
+        <a class="boton boton--lleno" href="#proyectos">Ver proyectos</a>
+        <a class="boton boton--borde" href="https://www.linkedin.com/in/kelvin-alonso-campa%C3%B1a-salon-709563344" target="_blank" rel="noopener">
+          <svg class="icono" aria-hidden="true"><use xlink:href="#i-linkedin"></use></svg>LinkedIn
         </a>
-        <a class="proyecto" href="https://asistencia-docente-nube.vercel.app">
-          <strong>Asistencia docente con QR</strong>
-          <span>Mi sistema de tesis en producción. Entrar pide una cuenta del colegio.</span>
+        <a class="boton boton--borde" href="https://github.com/alonso060426vaaer" target="_blank" rel="noopener">
+          <svg class="icono" aria-hidden="true"><use xlink:href="#i-github"></use></svg>GitHub
         </a>
-        <a class="proyecto" href="https://catalogo-sante-ewyy.vercel.app">
-          <strong>Catálogo SANTÉ</strong>
-          <span>Tienda en línea de uniformes para personal de salud.</span>
-        </a>
+      </div>
+      </div>
+    </div>
+    <a class="portada__bajar" href="#sobre-mi" aria-label="Bajar a Sobre mí">
+      <svg class="icono" aria-hidden="true"><use xlink:href="#i-abajo"></use></svg>
+    </a>
+  </section>
+
+  <!-- ===================== Sobre mí ===================== -->
+  <section class="seccion seccion--blanca" id="sobre-mi">
+    <div class="contenedor">
+      <div class="seccion__cabeza aparece">
+        <span class="seccion__antetitulo">Bienvenido a mi portafolio</span>
+        <h2 class="seccion__titulo">Sobre mí</h2>
+      </div>
+
+      <div class="sobre">
+        <div class="sobre__texto aparece">
+          <p>
+            Soy egresado de <strong>Desarrollo de Software en SENATI</strong> y estoy matriculado en
+            <strong>Ingeniería de Sistemas en la UPC</strong> por convalidación de estudios (inicio: abril de 2027).
+          </p>
+          <p>
+            Desde marzo de 2026 trabajo como <strong>especialista de TI en una clínica oftalmológica y de estética</strong>:
+            desarrollo, publico y mantengo sus sistemas web, integrados con el ERP Odoo, la facturación electrónica y
+            WhatsApp, y doy soporte técnico y de redes al personal.
+          </p>
+          <p>
+            Antes, en un colegio, implementé el control de asistencia docente con QR de mi proyecto de tesis, que hoy
+            funciona en la nube. Me gusta construir herramientas sencillas de usar, que funcionen igual en el teléfono,
+            la tablet y la PC.
+          </p>
+          <ul class="cifras">
+            <li><strong>15</strong><span>proyectos en este portafolio</span></li>
+            <li><strong>9</strong><span>sistemas en uso o en pruebas</span></li>
+            <li><strong>7</strong><span>servicios externos conectados</span></li>
+            <li><strong>4</strong><span>pantallas: teléfono, tablet, PC y tele</span></li>
+          </ul>
+        </div>
+
+        <div class="aparece" id="habilidades">
+          <h3 class="sobre__subtitulo">Habilidades</h3>
+          <ul class="barras">
+            <li>
+              <div class="barras__fila"><span>PHP y MySQL</span><span>Avanzado</span></div>
+              <div class="barras__riel"><div class="barras__lleno" data-nivel="90"></div></div>
+            </li>
+            <li>
+              <div class="barras__fila"><span>JavaScript, HTML y CSS</span><span>Avanzado</span></div>
+              <div class="barras__riel"><div class="barras__lleno" data-nivel="85"></div></div>
+            </li>
+            <li>
+              <div class="barras__fila"><span>Integraciones: Odoo, APIs REST, WhatsApp</span><span>Avanzado</span></div>
+              <div class="barras__riel"><div class="barras__lleno" data-nivel="85"></div></div>
+            </li>
+            <li>
+              <div class="barras__fila"><span>Soporte técnico y redes</span><span>Avanzado</span></div>
+              <div class="barras__riel"><div class="barras__lleno" data-nivel="80"></div></div>
+            </li>
+            <li>
+              <div class="barras__fila"><span>Python (FastAPI, automatización)</span><span>Intermedio</span></div>
+              <div class="barras__riel"><div class="barras__lleno" data-nivel="70"></div></div>
+            </li>
+            <li>
+              <div class="barras__fila"><span>React, Flutter y Laravel</span><span>Intermedio</span></div>
+              <div class="barras__riel"><div class="barras__lleno" data-nivel="60"></div></div>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== Integraciones ===================== -->
-  <section class="seccion" id="integraciones">
+  <!-- ===================== Servicios ===================== -->
+  <section class="seccion seccion--oscura" id="servicios">
     <div class="contenedor">
-      <h2 class="seccion__titulo">Con qué se conectan</h2>
-      <p class="seccion__bajada">
-        Odoo sigue siendo la fuente de verdad: los pacientes, las ventas y los productos salen de ahí, y cada
-        sistema guarda solo lo suyo (un pedido, un aviso, una firma). Lo que debe quedar en el ERP, como una
-        boleta o un paciente nuevo, se crea directamente en Odoo.
-      </p>
+      <div class="seccion__cabeza aparece">
+        <span class="seccion__antetitulo">Lo que hago</span>
+        <h2 class="seccion__titulo">En qué puedo ayudar</h2>
+        <p class="seccion__bajada">Del pedido del área a un sistema en producción, y el soporte para que siga funcionando.</p>
+      </div>
 
       <div class="servicios">
-        <article class="servicio">
-          <h3>Odoo 15 con módulo hospitalario</h3>
-          <p class="servicio__que">ERP de la clínica · API JSON-RPC</p>
-          <ul>
-            <li>Historia clínica: busca y crea pacientes (contacto + ficha hospitalaria), lee citas y emite boletas.</li>
-            <li>Bot de WhatsApp: lee ventas, caja y anulaciones de dos empresas.</li>
-            <li>Pedidos de almacén: catálogo de productos y buscador de pacientes.</li>
-            <li>Juegos del evento: valida que la boleta exista y sea de hoy.</li>
-            <li>Indexador de historias: comprueba el DNI leído en el papel.</li>
-          </ul>
+        <article class="servicio aparece">
+          <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use xlink:href="#i-monitor"></use></svg></span>
+          <h3>Sistemas web a medida</h3>
+          <p>Pantallas pensadas para el teléfono, la tablet y la PC, con su base de datos, roles por área y respaldo. Publicadas en hosting o en la nube.</p>
+        </article>
+        <article class="servicio aparece">
+          <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use xlink:href="#i-red"></use></svg></span>
+          <h3>Integraciones</h3>
+          <p>Conecto lo nuevo con lo que la empresa ya usa: Odoo, facturación electrónica SUNAT con NubeFacT, WhatsApp Cloud API y Google Sheets.</p>
+        </article>
+        <article class="servicio aparece">
+          <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use xlink:href="#i-cpu"></use></svg></span>
+          <h3>Automatización</h3>
+          <p>Bots y tareas que ahorran horas: recordatorios por WhatsApp, lectura de documentos escaneados con OCR e IA y reportes en Excel.</p>
+        </article>
+        <article class="servicio aparece">
+          <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use xlink:href="#i-llave"></use></svg></span>
+          <h3>Soporte TI y redes</h3>
+          <p>Equipos, impresoras, escáneres y red de la oficina funcionando, y usuarios atendidos a tiempo.</p>
+        </article>
+      </div>
+
+      <p class="tecnologias__titulo">Tecnologías con las que trabajo</p>
+      <ul class="tecnologias">
+        <li>PHP</li><li>MySQL</li><li>JavaScript</li><li>HTML y CSS</li><li>Python</li><li>FastAPI</li>
+        <li>React</li><li>Flutter</li><li>Laravel</li><li>PostgreSQL</li><li>SQL Server</li><li>Odoo (JSON-RPC)</li>
+        <li>NubeFacT</li><li>WhatsApp Cloud API</li><li>Google Apps Script</li><li>Git y GitHub</li><li>Vercel</li>
+        <li>cPanel</li><li>Power BI</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Proyectos ===================== -->
+  <section class="seccion" id="proyectos">
+    <div class="contenedor">
+      <div class="seccion__cabeza aparece">
+        <span class="seccion__antetitulo">Portafolio</span>
+        <h2 class="seccion__titulo">Proyectos realizados</h2>
+        <p class="seccion__bajada">
+          Sistemas en producción, demos que se pueden abrir y proyectos personales con su código.
+          Toca «Ver detalle» para saber qué hace cada uno y cómo está hecho.
+        </p>
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtrar proyectos">
+        <button type="button" class="filtro activo" data-filtro="todos" aria-pressed="true">Todos <span></span></button>
+        <button type="button" class="filtro" data-filtro="clinica" aria-pressed="false">Sistemas de la clínica <span></span></button>
+        <button type="button" class="filtro" data-filtro="linea" aria-pressed="false">En línea <span></span></button>
+        <button type="button" class="filtro" data-filtro="personal" aria-pressed="false">Personales <span></span></button>
+      </div>
+
+      <div class="proyectos">
+
+        <!-- Historia clínica -->
+        <article class="proyecto aparece" data-cat="clinica">
+          <div class="proyecto__portada">
+            <img src="img/historia.webp" alt="Expediente de un paciente en la historia clínica" width="960" height="600" loading="lazy">
+            <span class="estado estado--uso">En la nube</span>
+            <span class="proyecto__nota">Copia con datos ficticios</span>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Sistema de la clínica</p>
+            <h3>Historia clínica electrónica</h3>
+            <p class="proyecto__resumen">Del DNI en recepción a la firma del consentimiento y el cobro, con lo que pide la norma para una historia completa.</p>
+            <ul class="etiquetas"><li>PHP 8</li><li>MySQL</li><li>API de Odoo</li><li>Tablet</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+              <a class="mini" href="https://ilvana-portafolio-f43m.vercel.app" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-externo"></use></svg>Ver demo</a>
+            </div>
+            <div class="proyecto__detalle">
+              <p class="modal__para">La historia de cada paciente, desde que llega a recepción hasta que firma su consentimiento y paga.</p>
+              <div class="modal__columnas">
+                <div>
+                  <h4>Qué hace</h4>
+                  <ul class="lista">
+                    <li>Recepción por DNI: busca al paciente en Odoo y, si no existe, crea su contacto y su ficha hospitalaria enlazados.</li>
+                    <li>Sala de espera que se llena con las citas de Odoo.</li>
+                    <li>Consultas, antecedentes con alertas por gravedad, registro de eventos adversos y trazabilidad de los productos aplicados.</li>
+                    <li>Datos del médico (CMP, RNE, especialidad) y su firma, que se estampa en los documentos.</li>
+                    <li>Consentimientos en tablet: preguntas de salud según el tratamiento, firma con el dedo y PDF al terminar.</li>
+                    <li>Mapa del cuerpo para marcar las zonas tratadas y resultados de la balanza de composición corporal.</li>
+                    <li>Caja integrada: el cobro genera la boleta en Odoo, que la envía a SUNAT.</li>
+                    <li>Cada área ve lo suyo: oftalmología no ve los datos de estética, tampoco en el PDF.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Cómo está hecho</h4>
+                  <ul class="lista">
+                    <li>PHP 8 y MySQL, publicado en el hosting de la clínica.</li>
+                    <li>Cliente propio de la API de Odoo con el módulo hospitalario (un paciente son dos registros).</li>
+                    <li>Roles por área y por puesto: médico, recepción, cabina, logística.</li>
+                    <li>Letras y botones grandes para tablet, pensado para pacientes de 40 a 65 años.</li>
+                  </ul>
+                  <h4>Se conecta con</h4>
+                  <ul class="etiquetas"><li>Odoo (pacientes, citas, ventas)</li><li>Facturación en Odoo → SUNAT</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article class="servicio">
-          <h3>NubeFacT</h3>
-          <p class="servicio__que">Facturación electrónica · SUNAT</p>
-          <ul>
-            <li>Boletas y facturas en soles o dólares.</li>
-            <li>Consulta de estado, comunicación de baja y nota de crédito.</li>
-            <li>Correlativo sincronizado y protección contra emitir dos veces el mismo cobro.</li>
-          </ul>
+        <!-- AsistControl -->
+        <article class="proyecto aparece" data-cat="linea personal">
+          <div class="proyecto__portada">
+            <img src="img/asistcontrol.webp" alt="Pantalla de ingreso de AsistControl Web" width="960" height="600" loading="lazy">
+            <span class="estado estado--linea">En línea</span>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Proyecto de tesis · Colegio</p>
+            <h3>AsistControl Web · asistencia con QR</h3>
+            <p class="proyecto__resumen">Cada docente marca su entrada y salida escaneando su QR con su propio celular y confirma con su PIN.</p>
+            <ul class="etiquetas"><li>PHP</li><li>PostgreSQL</li><li>JavaScript</li><li>Vercel</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+              <a class="mini" href="https://asistencia-docente-nube.vercel.app" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-externo"></use></svg>Abrir</a>
+              <a class="mini" href="https://github.com/alonso060426vaaer/asistencia-docente-qr" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-codigo"></use></svg>Código</a>
+            </div>
+            <div class="proyecto__detalle">
+              <p class="modal__para">Sistema institucional de control de asistencia docente, presentado como proyecto de tesis en SENATI y en uso en el colegio.</p>
+              <div class="modal__columnas">
+                <div>
+                  <h4>Qué hace</h4>
+                  <ul class="lista">
+                    <li>Cada docente tiene un código QR firmado con vencimiento; lo escanea con su celular, elige entrada o salida y confirma con su PIN.</li>
+                    <li>No hay que instalar nada ni comprar lectores.</li>
+                    <li>Acceso de emergencia con PIN y registro del motivo.</li>
+                    <li>Reporte diario de puntualidad y tardanzas.</li>
+                    <li>Reportes personales y generales en Excel, ordenados por fecha.</li>
+                    <li>Recuperación de contraseña por enlace de un solo uso.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Cómo está hecho</h4>
+                  <ul class="lista">
+                    <li>PHP y JavaScript; versión local con MySQL y versión en la nube con PostgreSQL.</li>
+                    <li>Publicado en Vercel con base de datos en Neon.</li>
+                    <li>QR firmado y con vencimiento, para que no se pueda falsificar ni reutilizar.</li>
+                  </ul>
+                  <h4>Entrar</h4>
+                  <ul class="lista"><li>La página de ingreso es pública; entrar pide una cuenta del colegio.</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article class="servicio">
-          <h3>WhatsApp</h3>
-          <p class="servicio__que">Cloud API de Meta y enlaces wa.me</p>
-          <ul>
-            <li>Recordatorios con botones de respuesta y webhook con firma verificada.</li>
-            <li>Confirmación de citas y envío de indicaciones antes y después de una cirugía.</li>
-          </ul>
+        <!-- Mensajería -->
+        <article class="proyecto aparece" data-cat="clinica">
+          <div class="proyecto__portada">
+            <div class="proyecto__dibujo"><svg class="icono" aria-hidden="true"><use xlink:href="#i-chat"></use></svg></div>
+            <span class="estado estado--uso">En uso</span>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Sistema de la clínica</p>
+            <h3>Mensajería y pedidos de almacén</h3>
+            <p class="proyecto__resumen">El personal pide insumos desde su teléfono escribiendo o hablando, y el almacén los ve al instante en una tele.</p>
+            <ul class="etiquetas"><li>PHP 8</li><li>MySQL</li><li>PWA</li><li>Web Push</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+            </div>
+            <div class="proyecto__detalle">
+              <p class="modal__para">App web para el teléfono, instalable como WhatsApp. El almacén recibe los pedidos en una pantalla con semáforo de tiempos.</p>
+              <div class="modal__columnas">
+                <div>
+                  <h4>Qué hace</h4>
+                  <ul class="lista">
+                    <li>Chat entre personas y áreas con fotos, notas de voz, mensajes fijados y respuestas citadas.</li>
+                    <li>El pedido se escribe como se habla: «quiero 2 gasas para la cabina 3». Autocompleta productos, detecta cantidades y acepta dictado por voz.</li>
+                    <li>Pregunta para qué paciente es y lo busca en Odoo por apellidos o DNI.</li>
+                    <li>Pantalla del almacén en una tele: pedidos por persona, color según el tiempo de espera y aviso hablado cada minuto.</li>
+                    <li>Al marcar «atendido», el pedido sale de la tele y se descuenta del stock.</li>
+                    <li>Notificaciones en el teléfono aunque la app esté cerrada.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Cómo está hecho</h4>
+                  <ul class="lista">
+                    <li>PHP 8 y MySQL en hosting compartido, sin frameworks.</li>
+                    <li>App instalable (PWA): manifest, service worker y página sin conexión.</li>
+                    <li>Web Push escrito en PHP sin librerías: cifrado RFC 8291 y firma VAPID con OpenSSL.</li>
+                    <li>Cada persona solo recibe los mensajes y archivos de sus chats.</li>
+                  </ul>
+                  <h4>Se conecta con</h4>
+                  <ul class="etiquetas"><li>Odoo (productos y pacientes)</li><li>Google Sheets (kardex)</li><li>Web Speech API</li><li>Web Push</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article class="servicio">
-          <h3>Google Sheets y Apps Script</h3>
-          <p class="servicio__que">Hojas que el personal ya usaba</p>
-          <ul>
-            <li>Stock del kardex de almacén para los pedidos.</li>
-            <li>Registro de productividad de las cosmiatras.</li>
-          </ul>
+        <!-- Bot de WhatsApp -->
+        <article class="proyecto aparece" data-cat="clinica">
+          <div class="proyecto__portada">
+            <div class="proyecto__dibujo"><svg class="icono" aria-hidden="true"><use xlink:href="#i-mensaje"></use></svg></div>
+            <span class="estado estado--pruebas">En pruebas</span>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Sistema de la clínica</p>
+            <h3>Bot de recordatorios por WhatsApp</h3>
+            <p class="proyecto__resumen">Avisa a cada paciente cuándo le toca volver a su tratamiento y recupera a quienes dejaron de venir.</p>
+            <ul class="etiquetas"><li>PHP 8</li><li>MySQL</li><li>WhatsApp Cloud API</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+            </div>
+            <div class="proyecto__detalle">
+              <p class="modal__para">Lee las ventas de Odoo y escribe a cada paciente en el momento justo, por ejemplo el bótox a los 4 meses.</p>
+              <div class="modal__columnas">
+                <div>
+                  <h4>Qué hace</h4>
+                  <ul class="lista">
+                    <li>Lee lo cobrado en las bases de dos empresas y agrupa a cada paciente por su DNI.</li>
+                    <li>26 tratamientos con su tiempo de retorno; cada médico ajusta o apaga los de su área.</li>
+                    <li>Paquetes por sesiones: avisa la siguiente sesión cuando se marca la anterior.</li>
+                    <li>Reactivación: escribe a quien no viene hace entre 6 meses y 2 años.</li>
+                    <li>Si no hay respuesta, manda un segundo aviso a los 7 días y no insiste más.</li>
+                    <li>Si la compra se anula en Odoo, cancela el aviso; tiene un freno de seguridad ante cambios bruscos.</li>
+                    <li>Calcula cuánto costarán los mensajes del mes según las tarifas de Meta.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Cómo está hecho</h4>
+                  <ul class="lista">
+                    <li>PHP 8 y MySQL, como tarea programada cada 10 minutos.</li>
+                    <li>Mensajes con botones: «Sí, quiero cita», «Ahora no», «No me escriban».</li>
+                    <li>Webhook que valida la firma <code>X-Hub-Signature-256</code> de Meta.</li>
+                    <li>Bitácora de cada envío y modo prueba con tope diario.</li>
+                  </ul>
+                  <h4>Se conecta con</h4>
+                  <ul class="etiquetas"><li>WhatsApp Cloud API</li><li>Odoo (dos bases)</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article class="servicio">
-          <h3>Gemini</h3>
-          <p class="servicio__que">Lectura de documentos escaneados</p>
-          <ul>
-            <li>Lee nombre y DNI en el recorte de cada historia en papel.</li>
-          </ul>
+        <!-- ILVANA -->
+        <article class="proyecto aparece" data-cat="linea">
+          <div class="proyecto__portada">
+            <img src="img/ilvana.webp" alt="Pantalla de inicio del sistema clínico ILVANA" width="960" height="600" loading="lazy">
+            <span class="estado estado--linea">En línea</span>
+            <span class="proyecto__nota">Marca y datos ficticios</span>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Demo para portafolio</p>
+            <h3>Sistema clínico ILVANA</h3>
+            <p class="proyecto__resumen">Recorrido en video y capturas en PC, tablet y teléfono de un sistema clínico completo, con marca inventada.</p>
+            <ul class="etiquetas"><li>PHP</li><li>MySQL</li><li>Responsivo</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+              <a class="mini" href="https://ilvana-portafolio-f43m.vercel.app" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-externo"></use></svg>Abrir</a>
+            </div>
+            <div class="proyecto__detalle">
+              <p class="modal__para">Una copia del sistema de la clínica con marca y pacientes inventados, para poder mostrarlo sin exponer datos reales.</p>
+              <div class="modal__columnas">
+                <div>
+                  <h4>Qué se puede ver</h4>
+                  <ul class="lista">
+                    <li>Recepción: quién llegó, agenda y sala de espera.</li>
+                    <li>Consulta y expediente del paciente.</li>
+                    <li>Consentimientos con firma en tablet.</li>
+                    <li>Caja con cobro, cuadre y reporte Z.</li>
+                    <li>Almacén: pedidos y stock.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>En qué pantallas</h4>
+                  <ul class="lista">
+                    <li>PC, tablet y teléfono, con capturas de cada una.</li>
+                    <li>Video del recorrido completo.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article class="servicio">
-          <h3>Medilink, Vercel y otros</h3>
-          <p class="servicio__que">Servicios de apoyo</p>
-          <ul>
-            <li>Medilink: pacientes de la agenda de una sede (solo lectura).</li>
-            <li>Vercel Functions y Blob: validación de boletas de un solo uso.</li>
-            <li>Tipo de cambio oficial y consulta de RUC.</li>
-          </ul>
+        <!-- Recepta -->
+        <article class="proyecto aparece" data-cat="personal">
+          <div class="proyecto__portada">
+            <div class="proyecto__dibujo proyecto__dibujo--azul"><svg class="icono" aria-hidden="true"><use xlink:href="#i-recibo"></use></svg></div>
+            <span class="estado estado--pruebas">Facturando en pruebas</span>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Proyecto con código público</p>
+            <h3>Recepta · recepción y caja</h3>
+            <p class="proyecto__resumen">Agenda, sala, caja con boletas y facturas electrónicas y avisos por WhatsApp para una clínica estética pequeña.</p>
+            <ul class="etiquetas"><li>PHP 8</li><li>MySQL</li><li>NubeFacT</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+              <a class="mini" href="https://github.com/alonso060426vaaer/recepta" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-codigo"></use></svg>Código</a>
+            </div>
+            <div class="proyecto__detalle">
+              <p class="modal__para">Usable desde la PC, la tablet o el teléfono de la recepcionista. La versión publicada usa datos de ejemplo.</p>
+              <div class="modal__columnas">
+                <div>
+                  <h4>Qué hace</h4>
+                  <ul class="lista">
+                    <li>Agenda por sede en intervalos de 15 minutos; el servidor impide que dos personas tomen la misma hora.</li>
+                    <li>Estados de la cita: agendada, en sala, atendida, no vino, anulada.</li>
+                    <li>Caja en soles y dólares, pagos en partes, adelantos, apertura y cierre con cuadre.</li>
+                    <li>Boletas y facturas electrónicas, anulación o nota de crédito según el plazo, ticket de 80 mm.</li>
+                    <li>Recordatorio de cita con enlace de confirmación firmado.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Cómo está hecho</h4>
+                  <ul class="lista">
+                    <li>PHP 8 y MySQL, sin frameworks.</li>
+                    <li>Si se corta la conexión al emitir, verifica el comprobante en vez de emitir otro.</li>
+                    <li>Claves con <code>password_hash</code>, bloqueo por intentos y token CSRF.</li>
+                  </ul>
+                  <h4>Se conecta con</h4>
+                  <ul class="etiquetas"><li>NubeFacT</li><li>Medilink</li><li>WhatsApp (wa.me)</li><li>Tipo de cambio SUNAT</li><li>Consulta RUC</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
+
+        <!-- Cirugía segura -->
+        <article class="proyecto aparece" data-cat="clinica">
+          <div class="proyecto__portada">
+            <div class="proyecto__dibujo"><svg class="icono" aria-hidden="true"><use xlink:href="#i-lista"></use></svg></div>
+            <span class="estado estado--listo">Terminado</span>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Sistema de la clínica</p>
+            <h3>Cirugía segura · checklist de cataratas</h3>
+            <p class="proyecto__resumen">Lleva a la tablet la lista de verificación quirúrgica en papel, con el avance de cada paciente por etapa.</p>
+            <ul class="etiquetas"><li>PHP 8</li><li>MySQL</li><li>Odoo</li><li>WhatsApp</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+            </div>
+            <div class="proyecto__detalle">
+              <p class="modal__para">Para cirugía de cataratas y vitrectomía.</p>
+              <ul class="lista">
+                <li>Tablero del día con el avance de cada paciente por etapa.</li>
+                <li>Programación: ojo operado, procedimiento, anestesia, horas de ayuno, lente intraocular y alergias.</li>
+                <li>Checklist por etapas con OK o «no aplica», quién lo marcó y a qué hora.</li>
+                <li>Pausa quirúrgica a pantalla completa con cinco confirmaciones.</li>
+                <li>Guía para el paciente en un enlace propio e indicaciones por WhatsApp antes y después.</li>
+                <li>Hoja para imprimir igual al formato en papel; las tablets se actualizan solas.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Productividad / Cabina -->
+        <article class="proyecto aparece" data-cat="clinica">
+          <div class="proyecto__portada">
+            <img src="img/cabina.webp" alt="Resumen de productividad por persona en el módulo Cabina" width="960" height="600" loading="lazy">
+            <span class="estado estado--uso">En uso</span>
+            <span class="proyecto__nota">Copia con datos ficticios</span>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Sistema de la clínica</p>
+            <h3>Productividad de cosmiatras</h3>
+            <p class="proyecto__resumen">Cronómetro en el teléfono que mide cuánto dura cada procedimiento y quién lo hizo, con reportes por persona.</p>
+            <ul class="etiquetas"><li>JavaScript</li><li>Google Apps Script</li><li>Vercel</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+              <a class="mini" href="https://github.com/alonso060426vaaer/COSMIATRAS" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-codigo"></use></svg>Código</a>
+            </div>
+            <div class="proyecto__detalle">
+              <ul class="lista">
+                <li>Cada cosmiatra elige quién es y el procedimiento (122 configurados), y corre su cronómetro.</li>
+                <li>Funciona sin señal y envía lo terminado a una hoja de Google con resumen por persona.</li>
+                <li>Después lo integré como módulo «Cabina» de la historia clínica, con indicadores y exportación a Excel.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Catálogo SANTÉ -->
+        <article class="proyecto aparece" data-cat="linea">
+          <div class="proyecto__portada">
+            <img src="img/sante.webp" alt="Portada del catálogo de uniformes SANTÉ" width="960" height="600" loading="lazy">
+            <span class="estado estado--linea">En línea</span>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Catálogo web</p>
+            <h3>Catálogo SANTÉ</h3>
+            <p class="proyecto__resumen">Tienda en línea de uniformes para personal de salud, adaptable a móviles, con productos por categoría y fichas.</p>
+            <ul class="etiquetas"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Vercel</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+              <a class="mini" href="https://catalogo-sante-ewyy.vercel.app" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-externo"></use></svg>Abrir</a>
+            </div>
+            <div class="proyecto__detalle">
+              <ul class="lista">
+                <li>Catálogo por categorías (mujer, hombre, batas) con buscador.</li>
+                <li>Fotografías, precios y ficha detallada de cada producto.</li>
+                <li>Se adapta al teléfono, la tablet y la PC.</li>
+                <li>Publicado en Vercel: cada cambio en GitHub se despliega solo.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Indexador -->
+        <article class="proyecto aparece" data-cat="clinica">
+          <div class="proyecto__portada">
+            <div class="proyecto__dibujo proyecto__dibujo--ambar"><svg class="icono" aria-hidden="true"><use xlink:href="#i-documento"></use></svg></div>
+            <span class="estado estado--uso">En uso</span>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Automatización · Clínica</p>
+            <h3>Indexador de historias escaneadas</h3>
+            <p class="proyecto__resumen">Bot que ordena las historias clínicas en papel que se escanean, leyendo el nombre y el DNI de cada una.</p>
+            <ul class="etiquetas"><li>Python</li><li>OCR</li><li>Gemini</li><li>Odoo</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+            </div>
+            <div class="proyecto__detalle">
+              <ul class="lista">
+                <li>Pasa OCR a cada hoja y recorta la zona del nombre y el DNI.</li>
+                <li>Gemini lee el recorte; el DNI se comprueba en Odoo y, si las cifras no coinciden, manda Odoo.</li>
+                <li>Guarda la historia indexada en el visor de documentos y aparta las que no tienen DNI o mezclan pacientes.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- RoutePulse -->
+        <article class="proyecto aparece" data-cat="personal">
+          <div class="proyecto__portada">
+            <div class="proyecto__dibujo proyecto__dibujo--azul"><svg class="icono" aria-hidden="true"><use xlink:href="#i-camion"></use></svg></div>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">App móvil · código público</p>
+            <h3>RoutePulse Pro</h3>
+            <p class="proyecto__resumen">App de reparto con la ruta del día, entrega con firma y foto, y rastreo GPS. Funciona sin señal.</p>
+            <ul class="etiquetas"><li>Flutter</li><li>Laravel 12</li><li>MySQL</li><li>JWT</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+              <a class="mini" href="https://github.com/alonso060426vaaer/routepulse" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-codigo"></use></svg>Código</a>
+            </div>
+            <div class="proyecto__detalle">
+              <ul class="lista">
+                <li>Ruta del día para cada repartidor.</li>
+                <li>Entrega confirmada con firma y foto, registro de incidencias y escaneo de bultos.</li>
+                <li>Rastreo GPS del recorrido.</li>
+                <li>Funciona sin señal y sincroniza al volver la conexión sin duplicar registros.</li>
+                <li>API en Laravel 12 con autenticación JWT.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- SmartClinic -->
+        <article class="proyecto aparece" data-cat="personal">
+          <div class="proyecto__portada">
+            <div class="proyecto__dibujo proyecto__dibujo--azul"><svg class="icono" aria-hidden="true"><use xlink:href="#i-panel"></use></svg></div>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Panel web · código público</p>
+            <h3>SmartClinic</h3>
+            <p class="proyecto__resumen">Panel administrativo para una clínica con dashboard, pacientes y citas sobre una API propia.</p>
+            <ul class="etiquetas"><li>React 19</li><li>Vite</li><li>PHP</li><li>MySQL</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+              <a class="mini" href="https://github.com/alonso060426vaaer/smartclinic" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-codigo"></use></svg>Código</a>
+            </div>
+            <div class="proyecto__detalle">
+              <ul class="lista">
+                <li>Dashboard, pacientes y citas.</li>
+                <li>El módulo de pacientes trabaja contra una API propia en PHP y MySQL.</li>
+                <li>Interfaz en React 19 con Vite.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Juegos -->
+        <article class="proyecto aparece" data-cat="clinica">
+          <div class="proyecto__portada">
+            <div class="proyecto__dibujo"><svg class="icono" aria-hidden="true"><use xlink:href="#i-juego"></use></svg></div>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Evento de la clínica</p>
+            <h3>Juegos con boleta validada</h3>
+            <p class="proyecto__resumen">Juegos para un evento: se entra con la boleta de compra del día, y cada boleta da una sola oportunidad.</p>
+            <ul class="etiquetas"><li>JavaScript</li><li>Vercel Functions</li><li>Vercel Blob</li><li>Odoo</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+              <a class="mini" href="https://github.com/alonso060426vaaer/juegos" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-codigo"></use></svg>Código</a>
+            </div>
+            <div class="proyecto__detalle">
+              <ul class="lista">
+                <li>Una función en Vercel busca la boleta en Odoo y comprueba que esté emitida y sea reciente.</li>
+                <li>Cada boleta queda marcada en Vercel Blob sin posibilidad de sobrescribir: una sola oportunidad por compra.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mapa 3D -->
+        <article class="proyecto aparece" data-cat="clinica">
+          <div class="proyecto__portada">
+            <div class="proyecto__dibujo proyecto__dibujo--ambar"><svg class="icono" aria-hidden="true"><use xlink:href="#i-cubo"></use></svg></div>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Sistema de la clínica</p>
+            <h3>Mapa 3D del archivo de historias</h3>
+            <p class="proyecto__resumen">Muestra en 3D el cuarto de archivo para encontrar en qué estante, cuerpo y nivel está cada historia en papel.</p>
+            <ul class="etiquetas"><li>Python · Flask</li><li>PHP</li><li>CSS 3D sin librerías</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+            </div>
+            <div class="proyecto__detalle">
+              <ul class="lista">
+                <li>Vista 3D del archivo hecha solo con CSS, sin librerías.</li>
+                <li>Busca la letra y resalta el estante, el cuerpo y el nivel donde está guardada.</li>
+                <li>Primero en Python con Flask y luego pasado a PHP para publicarlo en el hosting.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tienda -->
+        <article class="proyecto aparece" data-cat="personal">
+          <div class="proyecto__portada">
+            <div class="proyecto__dibujo proyecto__dibujo--azul"><svg class="icono" aria-hidden="true"><use xlink:href="#i-bolsa"></use></svg></div>
+          </div>
+          <div class="proyecto__cuerpo">
+            <p class="proyecto__tipo">Backend · código público</p>
+            <h3>Tienda de ropa</h3>
+            <p class="proyecto__resumen">Catálogo y ventas con inventario por talla y color, roles de administrador y vendedor, y reportes.</p>
+            <ul class="etiquetas"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li></ul>
+            <div class="proyecto__acciones">
+              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
+              <a class="mini" href="https://github.com/alonso060426vaaer/tienda-jugando" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-codigo"></use></svg>Código</a>
+            </div>
+            <div class="proyecto__detalle">
+              <ul class="lista">
+                <li>Catálogo con inventario por talla y color.</li>
+                <li>Roles de administrador y vendedor.</li>
+                <li>Registro de ventas y reportes de ventas.</li>
+                <li>Hecho en Python con FastAPI y SQLAlchemy.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="proyectos__aviso">
+        Los sistemas de la clínica manejan datos de pacientes y no tienen acceso público. Las capturas son de una
+        copia con datos ficticios, y con gusto los muestro funcionando en una videollamada.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== Experiencia y educación ===================== -->
+  <section class="seccion seccion--oscura" id="trayectoria">
+    <div class="contenedor">
+      <div class="seccion__cabeza aparece">
+        <span class="seccion__antetitulo">Trayectoria</span>
+        <h2 class="seccion__titulo">Experiencia y educación</h2>
+      </div>
+
+      <div class="trayectoria">
+        <div class="aparece">
+          <h3 class="trayectoria__titulo"><svg class="icono" aria-hidden="true"><use xlink:href="#i-maletin"></use></svg>Experiencia</h3>
+          <ul class="linea">
+            <li>
+              <span class="fecha">Mar 2026 – Actualidad</span>
+              <h4>Especialista de TI · Soporte y desarrollo de sistemas</h4>
+              <p class="linea__lugar">Clínica oftalmológica y de estética</p>
+              <ul>
+                <li>Infraestructura TI y redes, y soporte técnico a todo el personal.</li>
+                <li>Desarrollo, despliegue y mantenimiento de los sistemas web de la clínica, integrados con Odoo, NubeFacT, WhatsApp Cloud API y Google Sheets.</li>
+                <li>Historia clínica, mensajería de almacén, bot de recordatorios, checklist quirúrgico y productividad de cabina.</li>
+              </ul>
+            </li>
+            <li>
+              <span class="fecha">Abr 2024 – Mar 2026</span>
+              <h4>Practicante de Programación y Desarrollo de Software</h4>
+              <p class="linea__lugar">Institución Educativa Privada «San Pedro SAC»</p>
+              <ul>
+                <li>Análisis, diseño, desarrollo e implementación del sistema de control de asistencia docente (proyecto de tesis).</li>
+                <li>Automatización de procesos administrativos, pruebas, corrección de errores y capacitación de usuarios.</li>
+              </ul>
+            </li>
+            <li>
+              <span class="fecha">Nov 2024 – Feb 2026</span>
+              <h4>Atención al Cliente y Operaciones</h4>
+              <p class="linea__lugar">KFC</p>
+              <ul>
+                <li>Evaluación de buen rendimiento y alta responsabilidad.</li>
+                <li>Trabajo en equipo bajo presión y cumplimiento de estándares operativos.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="aparece">
+          <h3 class="trayectoria__titulo"><svg class="icono" aria-hidden="true"><use xlink:href="#i-birrete"></use></svg>Educación</h3>
+          <ul class="linea">
+            <li>
+              <span class="fecha">Inicio: abril 2027</span>
+              <h4>Ingeniería de Sistemas</h4>
+              <p class="linea__lugar">UPC · Universidad Peruana de Ciencias Aplicadas</p>
+              <p>Matriculado por convalidación de estudios de SENATI.</p>
+            </li>
+            <li>
+              <span class="fecha">2023 – 2026</span>
+              <h4>Desarrollo de Software</h4>
+              <p class="linea__lugar">SENATI · Egresado</p>
+              <p>Seis ciclos culminados. Proyecto de tesis: AsistControl Web, control de asistencia docente con QR.</p>
+            </li>
+            <li>
+              <span class="fecha">Secundaria</span>
+              <h4>Educación secundaria completa</h4>
+              <p>Destacado con primeros puestos académicos.</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== Sistemas principales ===================== -->
-  <section class="seccion">
+  <!-- ===================== Contacto ===================== -->
+  <section class="seccion contacto" id="contacto">
     <div class="contenedor">
-      <h2 class="seccion__titulo">Sistemas principales</h2>
-      <p class="seccion__bajada">
-        Cada uno es un sistema aparte, con su propia base de datos y sus cuentas, para que un cambio en uno no
-        tumbe a los demás.
-      </p>
-
-      <!-- Mensajería + pantalla de almacén -->
-      <article class="sistema" id="mensajeria">
-        <div class="sistema__cabeza">
-          <h3 class="sistema__nombre">Mensajería y pedidos de almacén</h3>
-          <span class="estado estado--uso">En uso</span>
-        </div>
-        <p class="sistema__para">
-          App web para el teléfono, instalable como WhatsApp. El personal pide insumos al almacén escribiendo o
-          hablando en un chat, y el almacén los ve al instante en una tele.
+      <div class="contacto__caja aparece">
+        <span class="seccion__antetitulo">Contacto</span>
+        <h2>¿Conversamos?</h2>
+        <p>
+          Estoy abierto a nuevas oportunidades como desarrollador o en soporte TI. Escríbeme por LinkedIn y coordinamos
+          una videollamada para mostrarte los sistemas funcionando.
         </p>
-        <div class="sistema__columnas">
-          <div>
-            <h4>Qué hace</h4>
-            <ul>
-              <li>Chat entre personas y áreas (logística, TI) con fotos, notas de voz, mensajes fijados, reenviar y responder citando.</li>
-              <li>El pedido se escribe como se habla: «quiero 2 gasas para la cabina 3». Autocompleta productos del catálogo, detecta cantidades y también acepta dictado por voz.</li>
-              <li>Pregunta para qué paciente es y lo busca en Odoo por apellidos o DNI.</li>
-              <li>Botón para repetir un pedido anterior.</li>
-              <li>Pantalla del almacén en una tele: pedidos agrupados por persona, color según el tiempo de espera y aviso hablado cada minuto mientras haya pendientes. Se abre sola al encender la PC y queda bloqueada a pantalla completa.</li>
-              <li>Logística marca «atendido»: el pedido sale de la tele y se descuenta del stock.</li>
-              <li>Notificaciones en el teléfono aunque la app esté cerrada.</li>
-              <li>Botón para reportar una nota de voz que se entendió mal; TI la escucha y la revisa.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Cómo está hecho</h4>
-            <ul>
-              <li>PHP 8 y MySQL en hosting compartido, sin frameworks.</li>
-              <li>App instalable (PWA): manifest, service worker y página sin conexión.</li>
-              <li>Web Push escrito en PHP sin librerías: cifrado RFC 8291 y firma VAPID con OpenSSL.</li>
-              <li>Actualización casi en tiempo real con consultas cortas cada 2,5 segundos.</li>
-              <li>Cada persona solo recibe los mensajes y archivos de sus chats.</li>
-            </ul>
-            <h4>Se conecta con</h4>
-            <ul class="etiquetas etiquetas--api">
-              <li>Odoo (productos y pacientes)</li>
-              <li>Google Sheets (kardex)</li>
-              <li>Web Speech API</li>
-              <li>Web Push</li>
-            </ul>
-          </div>
+        <div class="contacto__acciones">
+          <a class="boton boton--oscuro" href="https://www.linkedin.com/in/kelvin-alonso-campa%C3%B1a-salon-709563344" target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use xlink:href="#i-linkedin"></use></svg>Escribirme por LinkedIn
+          </a>
+          <a class="boton boton--blanco" href="https://github.com/alonso060426vaaer" target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use xlink:href="#i-github"></use></svg>Ver mi GitHub
+          </a>
         </div>
-      </article>
-
-      <!-- Bot de recordatorios -->
-      <article class="sistema" id="recordatorios">
-        <div class="sistema__cabeza">
-          <h3 class="sistema__nombre">Bot de recordatorios por WhatsApp</h3>
-          <span class="estado estado--pruebas">En pruebas</span>
-        </div>
-        <p class="sistema__para">
-          Avisa a cada paciente cuando le toca volver a su tratamiento (por ejemplo, el bótox a los 4 meses)
-          y recupera a quienes dejaron de venir.
-        </p>
-        <div class="sistema__columnas">
-          <div>
-            <h4>Qué hace</h4>
-            <ul>
-              <li>Lee de Odoo lo cobrado en pedidos, en la caja y en boletas directas, en las bases de dos empresas, y agrupa a cada paciente por su DNI.</li>
-              <li>26 tratamientos con su tiempo de retorno; cada médico ajusta o apaga los de su área.</li>
-              <li>Paquetes por sesiones: avisa la siguiente sesión cuando se marca la anterior.</li>
-              <li>Reactivación: escribe a quien no viene hace entre 6 meses y 2 años.</li>
-              <li>Cada mensaje explica por qué conviene volver; si no hay respuesta, manda un segundo aviso más corto a los 7 días y no insiste más.</li>
-              <li>Si la compra se anula en Odoo, cancela el aviso. Tiene un freno de seguridad si de pronto «desaparece» más del 20 % de las ventas.</li>
-              <li>Calcula cuánto costarán los mensajes del mes según las tarifas de Meta.</li>
-              <li>Modo prueba: todo va a un número de prueba y con tope diario.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Cómo está hecho</h4>
-            <ul>
-              <li>PHP 8 y MySQL, preparado para correr como tarea programada cada 10 minutos.</li>
-              <li>Mensajes interactivos con botones: «Sí, quiero cita», «Ahora no», «No me escriban».</li>
-              <li>Webhook que valida la firma <code>X-Hub-Signature-256</code> de Meta y registra cada respuesta.</li>
-              <li>Bitácora de cada envío y de cada error de la API.</li>
-              <li>También funciona en modo manual: arma la lista y abre WhatsApp Web con el texto listo.</li>
-            </ul>
-            <h4>Se conecta con</h4>
-            <ul class="etiquetas etiquetas--api">
-              <li>WhatsApp Cloud API</li>
-              <li>Odoo (dos bases)</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <!-- Historia clínica -->
-      <article class="sistema" id="historia">
-        <div class="sistema__cabeza">
-          <h3 class="sistema__nombre">Historia clínica electrónica</h3>
-          <span class="estado estado--uso">En la nube</span>
-        </div>
-        <p class="sistema__para">
-          La historia de cada paciente, desde que llega a recepción hasta que firma su consentimiento y paga,
-          con lo que piden las normas para una historia completa.
-        </p>
-        <div class="sistema__columnas">
-          <div>
-            <h4>Qué hace</h4>
-            <ul>
-              <li>Recepción por DNI: busca al paciente en Odoo y, si no existe, crea su contacto y su ficha hospitalaria enlazados.</li>
-              <li>Sala de espera que se llena con las citas de Odoo.</li>
-              <li>Consultas, antecedentes médicos con alertas por gravedad, registro de eventos adversos y trazabilidad de los productos aplicados.</li>
-              <li>Datos del médico (CMP, RNE, especialidad) y su firma, que se estampa en los documentos.</li>
-              <li>Consentimientos informados en tablet: preguntas de salud según el tratamiento, firma con el dedo y control para que un garabato no pase como firma, PDF al terminar.</li>
-              <li>Mapa del cuerpo para marcar las zonas tratadas.</li>
-              <li>Resultados de la balanza de composición corporal importados a la historia.</li>
-              <li>Cabina: cronómetro por procedimiento para las cosmiatras, guardado en la historia de la paciente.</li>
-              <li>Caja integrada: el cobro genera la boleta en Odoo, que la envía a SUNAT.</li>
-              <li>Cada área ve lo suyo: oftalmología no ve los datos de estética, tampoco en el PDF.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Cómo está hecho</h4>
-            <ul>
-              <li>PHP 8 y MySQL, publicado en el hosting de la clínica.</li>
-              <li>Cliente propio de la API de Odoo con manejo del módulo hospitalario (un paciente son dos registros).</li>
-              <li>Roles por área y por puesto: médico, recepción, cabina, logística.</li>
-              <li>Interfaz para tablet con letras y botones grandes, pensada para pacientes de 40 a 65 años.</li>
-            </ul>
-            <h4>Se conecta con</h4>
-            <ul class="etiquetas etiquetas--api">
-              <li>Odoo (pacientes, citas, ventas)</li>
-              <li>Facturación en Odoo → SUNAT</li>
-            </ul>
-          </div>
-        </div>
-        <a class="sistema__enlace" href="https://ilvana-portafolio-f43m.vercel.app">Ver una copia de demostración en video (datos ficticios)</a>
-      </article>
-
-      <!-- Recepta -->
-      <article class="sistema" id="recepta">
-        <div class="sistema__cabeza">
-          <h3 class="sistema__nombre">Recepta · recepción y caja</h3>
-          <span class="estado estado--pruebas">Facturando en entorno de pruebas</span>
-        </div>
-        <p class="sistema__para">
-          Para una clínica estética pequeña: agenda, sala, caja con comprobantes electrónicos y avisos por
-          WhatsApp en un solo lugar, usable desde la PC, la tablet o el teléfono de la recepcionista.
-          Publiqué una versión con datos de ejemplo.
-        </p>
-        <div class="sistema__columnas">
-          <div>
-            <h4>Qué hace</h4>
-            <ul>
-              <li>Agenda por sede en intervalos de 15 minutos; el servidor impide que dos personas tomen la misma hora y propone la más cercana libre.</li>
-              <li>Estados de la cita (agendada, en sala, atendida, no vino, anulada) y aviso si ya tiene un pago.</li>
-              <li>Caja en soles y dólares, pagos en partes, adelantos, apertura y cierre con cuadre.</li>
-              <li>Boletas y facturas electrónicas, anulación o nota de crédito según el plazo, ticket de 80 mm.</li>
-              <li>Recordatorio de cita con enlace de confirmación firmado.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Cómo está hecho</h4>
-            <ul>
-              <li>PHP 8 y MySQL, sin frameworks.</li>
-              <li>Correlativo por serie recuperado con búsqueda binaria en NubeFacT.</li>
-              <li>Si se corta la conexión al emitir, verifica el comprobante en vez de emitir otro.</li>
-              <li>Claves con <code>password_hash</code>, bloqueo por intentos y token CSRF.</li>
-            </ul>
-            <h4>Se conecta con</h4>
-            <ul class="etiquetas etiquetas--api">
-              <li>NubeFacT</li>
-              <li>Medilink</li>
-              <li>WhatsApp (wa.me)</li>
-              <li>Tipo de cambio SUNAT</li>
-              <li>Consulta RUC</li>
-            </ul>
-          </div>
-        </div>
-        <a class="sistema__enlace" href="https://github.com/alonso060426vaaer/recepta">Ver el código en GitHub</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===================== Otros sistemas ===================== -->
-  <section class="seccion" id="otros">
-    <div class="contenedor">
-      <h2 class="seccion__titulo">Otros sistemas</h2>
-
-      <article class="sistema">
-        <div class="sistema__cabeza">
-          <h3 class="sistema__nombre">Cirugía segura · checklist de cataratas</h3>
-          <span class="estado estado--listo">Terminado</span>
-        </div>
-        <p class="sistema__para">
-          Pasa a tablet la lista de verificación impresa de cirugía de cataratas y vitrectomía.
-        </p>
-        <ul>
-          <li>Tablero del día con el avance de cada paciente por etapa.</li>
-          <li>Programación de la cirugía: ojo operado, procedimiento, anestesia y horas de ayuno, lente intraocular y alergias.</li>
-          <li>Checklist por etapas con OK o «no aplica», quién lo marcó y a qué hora.</li>
-          <li>Pausa quirúrgica a pantalla completa con cinco confirmaciones.</li>
-          <li>Guía para el paciente en un enlace propio e indicaciones por WhatsApp antes y después.</li>
-          <li>Hoja para imprimir igual al formato en papel; las tablets se actualizan solas.</li>
-        </ul>
-        <ul class="etiquetas">
-          <li>PHP 8</li><li>MySQL</li><li>Odoo</li><li>WhatsApp</li>
-        </ul>
-      </article>
-
-      <article class="sistema">
-        <div class="sistema__cabeza">
-          <h3 class="sistema__nombre">Indexador de historias escaneadas</h3>
-          <span class="estado estado--uso">En uso</span>
-        </div>
-        <p class="sistema__para">
-          Bot que ordena las historias clínicas en papel que se van escaneando.
-        </p>
-        <ul>
-          <li>Pasa OCR a cada hoja y recorta la zona del nombre y el DNI.</li>
-          <li>Gemini lee el recorte; el DNI se comprueba en Odoo y, si las cifras no coinciden, manda Odoo.</li>
-          <li>Guarda la historia indexada en el visor de documentos y omite las que no tienen DNI o mezclan pacientes.</li>
-        </ul>
-        <ul class="etiquetas">
-          <li>Python</li><li>OCR</li><li>Gemini</li><li>Odoo</li>
-        </ul>
-      </article>
-
-      <article class="sistema">
-        <div class="sistema__cabeza">
-          <h3 class="sistema__nombre">Productividad de cosmiatras</h3>
-          <span class="estado estado--uso">En uso</span>
-        </div>
-        <p class="sistema__para">
-          Cronómetro en el teléfono para medir cuánto dura cada procedimiento y quién lo hizo.
-        </p>
-        <ul>
-          <li>Cada cosmiatra elige quién es y el procedimiento, y corre su cronómetro.</li>
-          <li>Funciona sin señal y envía lo terminado a una hoja de Google con resumen por persona.</li>
-        </ul>
-        <ul class="etiquetas">
-          <li>HTML, CSS y JavaScript</li><li>Google Apps Script</li><li>Vercel</li>
-        </ul>
-        <a class="sistema__enlace" href="https://github.com/alonso060426vaaer/COSMIATRAS">Ver el código en GitHub</a>
-      </article>
-
-      <article class="sistema">
-        <div class="sistema__cabeza">
-          <h3 class="sistema__nombre">Juegos con boleta validada</h3>
-        </div>
-        <p class="sistema__para">
-          Juegos para un evento de la clínica: se entra con la boleta de compra del día.
-        </p>
-        <ul>
-          <li>Una función en Vercel busca la boleta en Odoo y comprueba que esté emitida y sea reciente.</li>
-          <li>Cada boleta da una sola oportunidad: queda marcada en Vercel Blob sin posibilidad de sobrescribir.</li>
-        </ul>
-        <ul class="etiquetas">
-          <li>JavaScript</li><li>Vercel Functions</li><li>Vercel Blob</li><li>Odoo</li>
-        </ul>
-        <a class="sistema__enlace" href="https://github.com/alonso060426vaaer/juegos">Ver el código en GitHub</a>
-      </article>
-
-      <article class="sistema">
-        <div class="sistema__cabeza">
-          <h3 class="sistema__nombre">Mapa 3D del archivo de historias</h3>
-        </div>
-        <p class="sistema__para">
-          Muestra en 3D el cuarto de archivo para encontrar en qué estante, cuerpo y nivel está guardada cada
-          letra de historias en papel.
-        </p>
-        <ul class="etiquetas">
-          <li>Python · Flask</li><li>PHP</li><li>CSS 3D sin librerías</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===================== Código público ===================== -->
-  <section class="seccion" id="codigo">
-    <div class="contenedor">
-      <h2 class="seccion__titulo">Proyectos con código público</h2>
-      <p class="seccion__bajada">Proyectos propios y de formación, con su código y cómo levantarlos.</p>
-      <div class="proyectos">
-        <a class="proyecto" href="https://github.com/alonso060426vaaer/recepta">
-          <strong>recepta</strong>
-          <span>Recepción, caja y facturación electrónica con NubeFacT. PHP + MySQL.</span>
-        </a>
-        <a class="proyecto" href="https://github.com/alonso060426vaaer/routepulse">
-          <strong>routepulse</strong>
-          <span>App de reparto que funciona sin señal. Flutter + API Laravel 12 con JWT.</span>
-        </a>
-        <a class="proyecto" href="https://github.com/alonso060426vaaer/asistencia-docente-qr">
-          <strong>asistencia-docente-qr</strong>
-          <span>Asistencia con QR firmado y PIN, mi proyecto de tesis. PHP + PostgreSQL en Vercel (en línea).</span>
-        </a>
-        <a class="proyecto" href="https://github.com/alonso060426vaaer/tienda-jugando">
-          <strong>tienda-jugando</strong>
-          <span>Catálogo y ventas de ropa por talla y color. FastAPI + SQLAlchemy.</span>
-        </a>
-        <a class="proyecto" href="https://github.com/alonso060426vaaer/smartclinic">
-          <strong>smartclinic</strong>
-          <span>Panel clínico en React 19 con API PHP de pacientes.</span>
-        </a>
-        <a class="proyecto" href="https://github.com/alonso060426vaaer">
-          <strong>Todos los repositorios</strong>
-          <span>Perfil de GitHub.</span>
-        </a>
       </div>
     </div>
   </section>
@@ -458,11 +853,34 @@
 
 <footer class="pie">
   <div class="contenedor">
-    <p>Kelvin Alonso Campaña Salón · Desarrollo de Software (SENATI) · Arequipa, Perú</p>
+    <div class="pie__redes">
+      <a href="https://www.linkedin.com/in/kelvin-alonso-campa%C3%B1a-salon-709563344" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg class="icono" aria-hidden="true"><use xlink:href="#i-linkedin"></use></svg>
+      </a>
+      <a href="https://github.com/alonso060426vaaer" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg class="icono" aria-hidden="true"><use xlink:href="#i-github"></use></svg>
+      </a>
+    </div>
+    <hr>
+    <p>© <span id="anio">2026</span> Kelvin Alonso Campaña Salón · Diseñado y programado por mí.</p>
     <p>Esta página no contiene código, datos de pacientes ni direcciones de los sistemas internos.</p>
-    <p><a href="https://github.com/alonso060426vaaer">github.com/alonso060426vaaer</a></p>
   </div>
 </footer>
 
+<a class="arriba" id="arriba" href="#inicio" aria-label="Volver arriba">
+  <svg class="icono" aria-hidden="true"><use xlink:href="#i-arriba"></use></svg>
+</a>
+
+<!-- Ventana de detalle de cada proyecto -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-hidden="true">
+  <div class="modal__caja">
+    <button class="modal__cerrar" id="modal-cerrar" type="button" aria-label="Cerrar">
+      <svg class="icono" aria-hidden="true"><use xlink:href="#i-cerrar"></use></svg>
+    </button>
+    <div id="modal-cuerpo"></div>
+  </div>
+</div>
+
+<script src="app.js?v=3" defer></script>
 </body>
 </html>
