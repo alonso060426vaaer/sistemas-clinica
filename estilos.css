@@ -469,6 +469,15 @@ code { font-family: Consolas, "Courier New", monospace; font-size: .9em; backgro
 .modal__caja .proyecto__tipo { margin-bottom: 4px; }
 .modal__para { color: var(--gris); font-size: 16px; }
 .modal__columnas { display: grid; gap: 8px 32px; margin-top: 8px; }
+/* capturas dentro del detalle: fila que se desliza en el teléfono, tres columnas en pantallas anchas */
+.capturas {
+  display: flex; gap: 10px; margin: 14px 0 6px; padding-bottom: 6px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory;
+}
+.capturas figure { flex: 0 0 74%; margin: 0; scroll-snap-align: start; }
+.capturas img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--borde); }
+.capturas figcaption { margin-top: 6px; font-size: 13px; color: var(--gris); }
+@media (min-width: 700px) { .capturas { overflow: visible; } .capturas figure { flex: 1 1 0; min-width: 0; } }
 @media (min-width: 700px) { .modal__columnas { grid-template-columns: 1fr 1fr; } }
 .modal__caja h4 { font-size: 15px; margin: 16px 0 8px; color: var(--acento-osc); }
 .modal__caja .lista { margin: 0; padding-left: 20px; }

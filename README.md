@@ -1,6 +1,6 @@
 # Portafolio · Kelvin Alonso Campaña Salón
 
-Mi portafolio como desarrollador de software y soporte TI: quién soy, en qué puedo ayudar, 15 proyectos con
+Mi portafolio como desarrollador de software y soporte TI: quién soy, en qué puedo ayudar, 13 proyectos con
 filtros y detalle de cada uno, experiencia y educación.
 
 **Verlo:** https://alonso060426vaaer.github.io/sistemas-clinica/

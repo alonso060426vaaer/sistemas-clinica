@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="estilos.css?v=5">
+  <link rel="stylesheet" href="estilos.css?v=6">
   <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -157,8 +157,8 @@
             la tablet y la PC.
           </p>
           <ul class="cifras">
-            <li><strong>15</strong><span>proyectos en este portafolio</span></li>
-            <li><strong>9</strong><span>sistemas en uso o en pruebas</span></li>
+            <li><strong>13</strong><span>proyectos en este portafolio</span></li>
+            <li><strong>8</strong><span>sistemas en uso o en pruebas</span></li>
             <li><strong>7</strong><span>servicios externos conectados</span></li>
             <li><strong>4</strong><span>pantallas: teléfono, tablet, PC y tele</span></li>
           </ul>
@@ -260,35 +260,42 @@
 
       <div class="proyectos">
 
-        <!-- Historia clínica -->
-        <article class="proyecto aparece" data-cat="clinica">
+        <!-- Historia clínica (un solo sistema: la demo ILVANA es su copia y Cabina es uno de sus módulos) -->
+        <article class="proyecto aparece" data-cat="clinica linea">
           <div class="proyecto__portada">
-            <img src="img/historia.webp" alt="Expediente de un paciente en la historia clínica" width="960" height="600" loading="lazy">
-            <span class="estado estado--uso">En la nube</span>
-            <span class="proyecto__nota">Copia con datos ficticios</span>
+            <img src="img/ilvana.webp" alt="Pantalla de inicio del sistema de historia clínica con sus módulos" width="960" height="600" loading="lazy">
+            <span class="estado estado--uso">En uso</span>
+            <span class="proyecto__nota">Demo con marca y datos ficticios</span>
           </div>
           <div class="proyecto__cuerpo">
-            <p class="proyecto__tipo">Sistema de la clínica</p>
+            <p class="proyecto__tipo">Sistema de la clínica · demo en línea</p>
             <h3>Historia clínica electrónica</h3>
-            <p class="proyecto__resumen">Del DNI en recepción a la firma del consentimiento y el cobro, con lo que pide la norma para una historia completa.</p>
-            <ul class="etiquetas"><li>PHP 8</li><li>MySQL</li><li>API de Odoo</li><li>Tablet</li></ul>
+            <p class="proyecto__resumen">Un solo sistema para toda la clínica: recepción, consulta, consentimientos con firma, cabina, almacén y caja, conectado con Odoo.</p>
+            <ul class="etiquetas"><li>PHP 8</li><li>MySQL</li><li>API de Odoo</li><li>PC, tablet y teléfono</li></ul>
             <div class="proyecto__acciones">
               <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
               <a class="mini" href="https://ilvana-portafolio-f43m.vercel.app" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-externo"></use></svg>Ver demo</a>
             </div>
             <div class="proyecto__detalle">
-              <p class="modal__para">La historia de cada paciente, desde que llega a recepción hasta que firma su consentimiento y paga.</p>
+              <p class="modal__para">La historia de cada paciente, desde que llega a recepción hasta que firma su consentimiento y paga, en un solo sistema que usa todo el personal.
+                Para mostrarlo sin exponer pacientes reales hice una copia con marca (ILVANA) y datos inventados: es la demo en línea.</p>
+              <div class="capturas">
+                <figure><img src="img/ilvana.webp" alt="Inicio con los accesos de cada área" width="960" height="600" loading="lazy"><figcaption>Inicio por áreas</figcaption></figure>
+                <figure><img src="img/historia.webp" alt="Expediente de un paciente" width="960" height="600" loading="lazy"><figcaption>Expediente del paciente</figcaption></figure>
+                <figure><img src="img/cabina.webp" alt="Módulo Cabina con la productividad por persona" width="960" height="600" loading="lazy"><figcaption>Cabina: productividad</figcaption></figure>
+              </div>
               <div class="modal__columnas">
                 <div>
                   <h4>Qué hace</h4>
                   <ul class="lista">
                     <li>Recepción por DNI: busca al paciente en Odoo y, si no existe, crea su contacto y su ficha hospitalaria enlazados.</li>
-                    <li>Sala de espera que se llena con las citas de Odoo.</li>
-                    <li>Consultas, antecedentes con alertas por gravedad, registro de eventos adversos y trazabilidad de los productos aplicados.</li>
+                    <li>Agenda y sala de espera que se llenan con las citas de Odoo.</li>
+                    <li>Consultas, antecedentes con alertas por gravedad, eventos adversos y trazabilidad de los productos aplicados.</li>
                     <li>Datos del médico (CMP, RNE, especialidad) y su firma, que se estampa en los documentos.</li>
                     <li>Consentimientos en tablet: preguntas de salud según el tratamiento, firma con el dedo y PDF al terminar.</li>
                     <li>Mapa del cuerpo para marcar las zonas tratadas y resultados de la balanza de composición corporal.</li>
-                    <li>Caja integrada: el cobro genera la boleta en Odoo, que la envía a SUNAT.</li>
+                    <li>Cabina: cada cosmiatra cronometra en su teléfono cuánto dura cada procedimiento, con indicadores por persona y exportación a Excel.</li>
+                    <li>Almacén con pedidos y stock, y caja integrada: el cobro genera la boleta en Odoo, que la envía a SUNAT, con cuadre y reporte Z.</li>
                     <li>Cada área ve lo suyo: oftalmología no ve los datos de estética, tampoco en el PDF.</li>
                   </ul>
                 </div>
@@ -298,7 +305,8 @@
                     <li>PHP 8 y MySQL, publicado en el hosting de la clínica.</li>
                     <li>Cliente propio de la API de Odoo con el módulo hospitalario (un paciente son dos registros).</li>
                     <li>Roles por área y por puesto: médico, recepción, cabina, logística.</li>
-                    <li>Letras y botones grandes para tablet, pensado para pacientes de 40 a 65 años.</li>
+                    <li>Funciona en PC, tablet y teléfono, con letras y botones grandes para la tablet.</li>
+                    <li>El cronómetro de cabina empezó como una app aparte (JavaScript y Google Apps Script) y después lo integré como módulo.</li>
                   </ul>
                   <h4>Se conecta con</h4>
                   <ul class="etiquetas"><li>Odoo (pacientes, citas, ventas)</li><li>Facturación en Odoo → SUNAT</li></ul>
@@ -442,47 +450,6 @@
           </div>
         </article>
 
-        <!-- ILVANA -->
-        <article class="proyecto aparece" data-cat="linea">
-          <div class="proyecto__portada">
-            <img src="img/ilvana.webp" alt="Pantalla de inicio del sistema clínico ILVANA" width="960" height="600" loading="lazy">
-            <span class="estado estado--linea">En línea</span>
-            <span class="proyecto__nota">Marca y datos ficticios</span>
-          </div>
-          <div class="proyecto__cuerpo">
-            <p class="proyecto__tipo">Demo para portafolio</p>
-            <h3>Sistema clínico ILVANA</h3>
-            <p class="proyecto__resumen">Recorrido en video y capturas en PC, tablet y teléfono de un sistema clínico completo, con marca inventada.</p>
-            <ul class="etiquetas"><li>PHP</li><li>MySQL</li><li>Responsivo</li></ul>
-            <div class="proyecto__acciones">
-              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
-              <a class="mini" href="https://ilvana-portafolio-f43m.vercel.app" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-externo"></use></svg>Abrir</a>
-            </div>
-            <div class="proyecto__detalle">
-              <p class="modal__para">Una copia del sistema de la clínica con marca y pacientes inventados, para poder mostrarlo sin exponer datos reales.</p>
-              <div class="modal__columnas">
-                <div>
-                  <h4>Qué se puede ver</h4>
-                  <ul class="lista">
-                    <li>Recepción: quién llegó, agenda y sala de espera.</li>
-                    <li>Consulta y expediente del paciente.</li>
-                    <li>Consentimientos con firma en tablet.</li>
-                    <li>Caja con cobro, cuadre y reporte Z.</li>
-                    <li>Almacén: pedidos y stock.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>En qué pantallas</h4>
-                  <ul class="lista">
-                    <li>PC, tablet y teléfono, con capturas de cada una.</li>
-                    <li>Video del recorrido completo.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
         <!-- Recepta -->
         <article class="proyecto aparece" data-cat="personal">
           <div class="proyecto__portada">
@@ -549,32 +516,6 @@
                 <li>Pausa quirúrgica a pantalla completa con cinco confirmaciones.</li>
                 <li>Guía para el paciente en un enlace propio e indicaciones por WhatsApp antes y después.</li>
                 <li>Hoja para imprimir igual al formato en papel; las tablets se actualizan solas.</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- Productividad / Cabina -->
-        <article class="proyecto aparece" data-cat="clinica">
-          <div class="proyecto__portada">
-            <img src="img/cabina.webp" alt="Resumen de productividad por persona en el módulo Cabina" width="960" height="600" loading="lazy">
-            <span class="estado estado--uso">En uso</span>
-            <span class="proyecto__nota">Copia con datos ficticios</span>
-          </div>
-          <div class="proyecto__cuerpo">
-            <p class="proyecto__tipo">Sistema de la clínica</p>
-            <h3>Productividad de cosmiatras</h3>
-            <p class="proyecto__resumen">Cronómetro en el teléfono que mide cuánto dura cada procedimiento y quién lo hizo, con reportes por persona.</p>
-            <ul class="etiquetas"><li>JavaScript</li><li>Google Apps Script</li><li>Vercel</li></ul>
-            <div class="proyecto__acciones">
-              <button type="button" class="mini mini--acento" data-detalle><svg class="icono" aria-hidden="true"><use xlink:href="#i-ojo"></use></svg>Ver detalle</button>
-              <a class="mini" href="https://github.com/alonso060426vaaer/COSMIATRAS" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use xlink:href="#i-codigo"></use></svg>Código</a>
-            </div>
-            <div class="proyecto__detalle">
-              <ul class="lista">
-                <li>Cada cosmiatra elige quién es y el procedimiento (122 configurados), y corre su cronómetro.</li>
-                <li>Funciona sin señal y envía lo terminado a una hoja de Google con resumen por persona.</li>
-                <li>Después lo integré como módulo «Cabina» de la historia clínica, con indicadores y exportación a Excel.</li>
               </ul>
             </div>
           </div>
