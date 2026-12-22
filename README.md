@@ -3,7 +3,7 @@
 Mi portafolio como desarrollador de software y soporte TI: quién soy, en qué puedo ayudar, 13 proyectos con
 filtros y detalle de cada uno, experiencia y educación.
 
-**Verlo:** https://alonso060426vaaer.github.io/sistemas-clinica/
+**Verlo:** https://kelvincampana.vercel.app/
 
 Incluye los sistemas que desarrollé en 2026 en el área de TI de una clínica oftalmológica y de estética
 (historia clínica, pedidos de almacén, bot de recordatorios por WhatsApp, checklist quirúrgico y más) y sus
