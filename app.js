@@ -28,13 +28,15 @@
       botonMenu.setAttribute('aria-expanded', abierta ? 'true' : 'false');
       botonMenu.setAttribute('aria-label', abierta ? 'Cerrar menú' : 'Abrir menú');
     });
-    todos('.nav__menu a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        nav.classList.remove('abierta');
-        botonMenu.setAttribute('aria-expanded', 'false');
-        botonMenu.setAttribute('aria-label', 'Abrir menú');
-      });
-    });
+    var cerrarMenu = function () {
+      nav.classList.remove('abierta');
+      botonMenu.setAttribute('aria-expanded', 'false');
+      botonMenu.setAttribute('aria-label', 'Abrir menú');
+    };
+    todos('.nav__menu a').forEach(function (a) { a.addEventListener('click', cerrarMenu); });
+    /* también se cierra al tocar fuera o con Escape */
+    doc.addEventListener('click', function (e) { if (!nav.contains(e.target)) cerrarMenu(); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.keyCode === 27) cerrarMenu(); });
   }
 
   /* ---------- Sección activa en el menú ---------- */
@@ -94,6 +96,9 @@
         f.classList.toggle('activo', f === boton);
         f.setAttribute('aria-pressed', f === boton ? 'true' : 'false');
       });
+      /* en el teléfono la fila se desliza: deja a la vista el filtro tocado */
+      var fila = boton.parentNode;
+      fila.scrollLeft = boton.offsetLeft - (fila.clientWidth - boton.offsetWidth) / 2;
       tarjetas.forEach(function (t) {
         var cats = ' ' + t.getAttribute('data-cat') + ' ';
         var ver = tipo === 'todos' || cats.indexOf(' ' + tipo + ' ') !== -1;

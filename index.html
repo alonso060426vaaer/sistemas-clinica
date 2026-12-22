@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="estilos.css?v=6">
+  <link rel="stylesheet" href="estilos.css?v=7">
   <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -56,7 +56,8 @@
   <div class="contenedor nav__fila">
     <a class="nav__marca" href="#inicio"><span class="mono">KC</span>Kelvin Campaña</a>
     <button class="nav__boton" id="nav-boton" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
-      <svg class="icono" aria-hidden="true"><use xlink:href="#i-menu"></use></svg>
+      <svg class="icono nav__abrir" aria-hidden="true"><use xlink:href="#i-menu"></use></svg>
+      <svg class="icono nav__cerrar" aria-hidden="true"><use xlink:href="#i-cerrar"></use></svg>
     </button>
     <ul class="nav__menu" id="nav-menu">
       <li><a href="#inicio">Inicio</a></li>
@@ -78,7 +79,7 @@
         <div class="foto">
           <span class="foto__orbita" aria-hidden="true"></span>
           <div class="foto__dentro">
-            <img src="img/kelvin-natural.webp" srcset="img/kelvin-natural-320.webp 320w, img/kelvin-natural.webp 640w" sizes="(min-width: 960px) 320px, 220px"
+            <img src="img/kelvin-natural.webp" srcset="img/kelvin-natural-320.webp 320w, img/kelvin-natural.webp 640w" sizes="(min-width: 1800px) 380px, (min-width: 960px) 300px, 220px"
                  alt="Foto de Kelvin Alonso Campaña Salón" width="640" height="640">
           </div>
         </div>
@@ -105,7 +106,7 @@
 
       <div class="portada__texto-bloque">
       <p class="portada__saludo">Hola, mi nombre es</p>
-      <h1>Kelvin Alonso Campaña Salón</h1>
+      <h1>Kelvin&nbsp;Alonso Campaña&nbsp;Salón</h1>
       <p class="portada__rol">Desarrollador de Software <span>y&nbsp;Soporte&nbsp;TI</span></p>
       <p class="portada__texto">
         Desarrollo sistemas web que se usan todos los días: historia clínica, caja con facturación electrónica,
@@ -261,7 +262,7 @@
       <div class="proyectos">
 
         <!-- Historia clínica (un solo sistema: la demo ILVANA es su copia y Cabina es uno de sus módulos) -->
-        <article class="proyecto aparece" data-cat="clinica linea">
+        <article class="proyecto proyecto--principal aparece" data-cat="clinica linea">
           <div class="proyecto__portada">
             <img src="img/ilvana.webp" alt="Pantalla de inicio del sistema de historia clínica con sus módulos" width="960" height="600" loading="lazy">
             <span class="estado estado--uso">En uso</span>
@@ -363,7 +364,7 @@
 
         <!-- Mensajería -->
         <article class="proyecto aparece" data-cat="clinica">
-          <div class="proyecto__portada">
+          <div class="proyecto__portada proyecto__portada--dibujo">
             <div class="proyecto__dibujo"><svg class="icono" aria-hidden="true"><use xlink:href="#i-chat"></use></svg></div>
             <span class="estado estado--uso">En uso</span>
           </div>
@@ -407,7 +408,7 @@
 
         <!-- Bot de WhatsApp -->
         <article class="proyecto aparece" data-cat="clinica">
-          <div class="proyecto__portada">
+          <div class="proyecto__portada proyecto__portada--dibujo">
             <div class="proyecto__dibujo"><svg class="icono" aria-hidden="true"><use xlink:href="#i-mensaje"></use></svg></div>
             <span class="estado estado--pruebas">En pruebas</span>
           </div>
@@ -452,7 +453,7 @@
 
         <!-- Recepta -->
         <article class="proyecto aparece" data-cat="personal">
-          <div class="proyecto__portada">
+          <div class="proyecto__portada proyecto__portada--dibujo">
             <div class="proyecto__dibujo proyecto__dibujo--azul"><svg class="icono" aria-hidden="true"><use xlink:href="#i-recibo"></use></svg></div>
             <span class="estado estado--pruebas">Facturando en pruebas</span>
           </div>
@@ -495,7 +496,7 @@
 
         <!-- Cirugía segura -->
         <article class="proyecto aparece" data-cat="clinica">
-          <div class="proyecto__portada">
+          <div class="proyecto__portada proyecto__portada--dibujo">
             <div class="proyecto__dibujo"><svg class="icono" aria-hidden="true"><use xlink:href="#i-lista"></use></svg></div>
             <span class="estado estado--listo">Terminado</span>
           </div>
@@ -549,7 +550,7 @@
 
         <!-- Indexador -->
         <article class="proyecto aparece" data-cat="clinica">
-          <div class="proyecto__portada">
+          <div class="proyecto__portada proyecto__portada--dibujo">
             <div class="proyecto__dibujo proyecto__dibujo--ambar"><svg class="icono" aria-hidden="true"><use xlink:href="#i-documento"></use></svg></div>
             <span class="estado estado--uso">En uso</span>
           </div>
@@ -573,7 +574,7 @@
 
         <!-- RoutePulse -->
         <article class="proyecto aparece" data-cat="personal">
-          <div class="proyecto__portada">
+          <div class="proyecto__portada proyecto__portada--dibujo">
             <div class="proyecto__dibujo proyecto__dibujo--azul"><svg class="icono" aria-hidden="true"><use xlink:href="#i-camion"></use></svg></div>
           </div>
           <div class="proyecto__cuerpo">
@@ -599,7 +600,7 @@
 
         <!-- SmartClinic -->
         <article class="proyecto aparece" data-cat="personal">
-          <div class="proyecto__portada">
+          <div class="proyecto__portada proyecto__portada--dibujo">
             <div class="proyecto__dibujo proyecto__dibujo--azul"><svg class="icono" aria-hidden="true"><use xlink:href="#i-panel"></use></svg></div>
           </div>
           <div class="proyecto__cuerpo">
@@ -623,7 +624,7 @@
 
         <!-- Juegos -->
         <article class="proyecto aparece" data-cat="clinica">
-          <div class="proyecto__portada">
+          <div class="proyecto__portada proyecto__portada--dibujo">
             <div class="proyecto__dibujo"><svg class="icono" aria-hidden="true"><use xlink:href="#i-juego"></use></svg></div>
           </div>
           <div class="proyecto__cuerpo">
@@ -646,7 +647,7 @@
 
         <!-- Mapa 3D -->
         <article class="proyecto aparece" data-cat="clinica">
-          <div class="proyecto__portada">
+          <div class="proyecto__portada proyecto__portada--dibujo">
             <div class="proyecto__dibujo proyecto__dibujo--ambar"><svg class="icono" aria-hidden="true"><use xlink:href="#i-cubo"></use></svg></div>
           </div>
           <div class="proyecto__cuerpo">
@@ -669,7 +670,7 @@
 
         <!-- Tienda -->
         <article class="proyecto aparece" data-cat="personal">
-          <div class="proyecto__portada">
+          <div class="proyecto__portada proyecto__portada--dibujo">
             <div class="proyecto__dibujo proyecto__dibujo--azul"><svg class="icono" aria-hidden="true"><use xlink:href="#i-bolsa"></use></svg></div>
           </div>
           <div class="proyecto__cuerpo">
@@ -831,6 +832,6 @@
   </div>
 </div>
 
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>
